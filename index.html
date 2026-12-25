@@ -525,7 +525,7 @@
     /*************************************************************************
      * 全域常數定義
      *************************************************************************/
-    const STORAGE_KEY = 'mofu_life_diary_v3'; // 切換儲存鍵名，自動清空舊有內容並由零開始
+    const STORAGE_KEY = 'mofu_life_diary_v3'; // 保持儲存鍵名不變，保障舊有紀錄完全保留
     const EGG_FIRST_COST = 100; // 首抽新手破殼特惠價
     const EGG_PULL_COST = 150;  // 之後每次盲盒抽蛋價
     const EGG_PITY_LIMIT = 3;   // 每 3 抽保底必出未擁有的新小夥伴
@@ -597,7 +597,7 @@
       '好緊張喔，這是屬於我們的第一顆盲盒小夥伴蛋！'
     ];
 
-    // 5 隻盲盒小夥伴定義（含稀有度、權重、剪影線索、性格、MBTI、小怪癖、最愛點心與被動加成）
+    // 6 隻盲盒小夥伴定義
     const PET_CATALOG = [
       {
         id: 'mochi_cat',
@@ -617,6 +617,7 @@
         favSnack: 'milk',
         bonus: { short: '摸摸偶爾掉小費', desc: '每天摸摸有機會觸發傲嬌小費，額外多掉 +2 金幣！' },
         accent: '#FFB3C6',
+        undressLine: '哼…本喵的毛本來就很蓬鬆，才不需要穿那麼多呢（其實有點冷喵）。',
         quotes: [
           '哼，才不是特地等你來打卡的喵…只是順便看著你。',
           '好啦好啦，今天的你勉強算 100 分，過來給本喵呼嚕一下。',
@@ -686,6 +687,7 @@
         favSnack: 'dango',
         bonus: { short: '打卡額外 +3 幣', desc: '帶著布丁柴打卡任何習慣，每次都會熱血額外加贈 +3 金幣！' },
         accent: '#FFC857',
+        undressLine: '輕裝上陣模式！不穿衫跑得更快汪，不過有新戰袍記得幫我換上喔！',
         quotes: [
           '汪汪！今天的主角模式啟動了沒？我永遠是你的頭號粉絲！',
           '哪怕只完成 1% 也是超棒的進步，擊掌汪！',
@@ -755,6 +757,7 @@
         favSnack: 'pancake',
         bonus: { short: '日記額外 +10 EXP', desc: '儲存心情日記時，蜂蜜熊會給予暖心加成，額外獲得 +10 經驗值！' },
         accent: '#C99364',
+        undressLine: '呼嚕～沒穿衫也一樣毛茸茸又暖呼呼唷，想換衣裳隨時告訴我。',
         quotes: [
           '呼嚕～需要一個暖呼呼的熊抱嗎？隨時都可以撲過來喔。',
           '不管今天過得怎麼樣，在我這裡都可以安心放鬆、不用勉強。',
@@ -824,6 +827,7 @@
         favSnack: 'milk',
         bonus: { short: '餵食飽食開心+多', desc: '超級貪吃又容易滿足！餵點心時額外獲得 +10 飽食度與 +5 開心值！' },
         accent: '#FF8BA7',
+        undressLine: '蹦蹦～變回軟綿綿草莓奶昔色原裝造型啦！等一下陪我去逛衣櫃選小裙子吧！',
         quotes: [
           '蹦蹦～今天有發現什麼可愛又好吃的小確幸嗎？',
           '我突然有個絕妙主意：我們今天認真打卡，晚餐就加顆布丁！',
@@ -893,6 +897,7 @@
         favSnack: 'dango',
         bonus: { short: '記帳額外 +4 幣', desc: '帶著抹茶蛙記帳，每次可領獎勵的記帳都能額外多拿 +4 金幣！' },
         accent: '#6BC99A',
+        undressLine: '呱～返璞歸真，身無長物亦是一種自在。當然，挑件和風衣袍也不錯。',
         quotes: [
           '呱。深呼吸，這世上大半的急事，睡一覺就會變小事。',
           '慢一點沒關係，烏龜跟青蛙一樣看得到沿途的風景。',
@@ -950,22 +955,23 @@
         title: '霸道小總裁',
         rarity: 'SR',
         weight: 18,
-        hint: '頭頂蛋殼與金邊墨鏡、雙手抱胸，說不准拒絕牠…',
+        hint: '剛破殼光溜溜、叉腰露小虎牙的霸道小恐龍…',
         eggShellColor: '#DFF2DF',
         eggSpotColor: '#F29F7E',
         mbti: 'ENTJ',
         voice: '吼嗚！',
         trait: { short: '霸道護短', label: '霸道總裁', icon: '🦖', bg: '#E3F2E2', color: '#3E7A50', petFloat: '不准拒絕本總裁吼！' },
-        personality: '眉頭微皺、雙手抱胸的凶萌霸總！嘴上最愛說「不准偷懶、聽我的」，其實超級護短，誰敢惹你牠第一個拍桌吼回去。',
-        likes: '準時完成行程、金閃閃的小手錶、你乖乖對自己好',
-        quirk: '想裝凶的時候會鼓起臉頰露出一對小虎牙，結果看起來更軟萌。',
+        personality: '剛破殼時光溜溜又愛叉腰裝凶的霸總寶寶！嘴上最愛說「快賺金幣幫本總裁置裝」，其實超級護短，誰敢惹你牠第一個拍桌吼回去。',
+        likes: '準時完成行程、賺金幣買帥氣新衫、你乖乖對自己好',
+        quirk: '想裝凶的時候會鼓起臉頰露出一對小虎牙，沒穿衣服時還會把肚子挺得特別圓。',
         favSnack: 'pancake',
         bonus: { short: '完成行程額外 +5 幣', desc: '帶著嘟總完成每日行程，每項可額外獲得 +5 金幣的霸總效率紅利！' },
         accent: '#7DBB83',
+        undressLine: '喂！怎麼突然把本總裁的衣服脫掉了……快點幫我挑件新的吼！',
         quotes: [
           '聽著，今天的心情跟休息，我都全權簽約承包了，不准拒絕吼！',
+          '哼，快去完成行程賺金幣，幫本總裁挑一件帥氣的新衫吧！',
           '眉頭皺這麼緊做什麼？把今天的行程交給本總裁，我陪你一一搞定。',
-          '哼，你今天的執行力勉強合格，準許你領一份小獎勵。',
           '誰都不准欺負我家主人——連你自己熬夜也不行吼嗚！'
         ],
         petLines: [
@@ -1007,12 +1013,171 @@
           work: { title: '這才是本總裁看中的人', message: '把事情一件件穩穩推進，效率高得連我都想拍桌鼓掌！工作結束了，現在輪到你自己享受時間吼！', actionTip: '給自己來場 15 分鐘的小慶祝 🌟' },
           sad: { title: '過來，本總裁借你靠', message: '……誰敢惹我家主人難過，報上名來我去吼扁他！現在什麼都不用解釋，安靜窩在我身邊，不准一個人硬撐。', actionTip: '想哭就哭一下，本總裁永遠護著你 🦖' },
           weather: { title: '出門在外要照顧好自己', message: '天氣變來變去的真是太沒分寸了！幸好你平安回來，快換上暖暖的衣服、喝口熱的，這也是命令吼。', actionTip: '注意保暖，別讓感冒有機可乘 🍵' },
-          ecstatic: { title: '好心情合約直接續簽！', message: '哇……今天亮眼得連我的金邊墨鏡都快擋不住光芒了！把這份超棒的運氣給我牢牢握在手裡吼嗚！', actionTip: '今日評等：SSS 級完美高光 ⭐' },
+          ecstatic: { title: '好心情合約直接續簽！', message: '哇……今天亮眼得連空氣都在閃閃發光！把這份超棒的運氣給我牢牢握在手裡吼嗚！', actionTip: '今日評等：SSS 級完美高光 ⭐' },
           happy: { title: '本日運營狀況非常良好', message: '嘴角藏不住笑了吧？哼，你能過得這麼開心，就證明本總裁的眼光從來沒有出錯。', actionTip: '保持這個好節奏，明天繼續制霸 😊' },
           calm: { title: '穩如泰山的頂級氣場', message: '能安安靜靜掌控自己的節奏，才是最厲害的本事。今天份的悠閒，本總裁全數批准！', actionTip: '深呼吸，享受毫無壓力的空白 🌿' },
           angry: { title: '拍桌！誰這麼不長眼！', message: '敢讓我家主人煩躁？本總裁現在就幫你把爛事簽進碎紙機裡！寫下來發洩完就別再浪費你的寶貴情緒了吼！', actionTip: '深吸一口氣，壞東西通通不准留下 💢' },
           default: { title: '本日報告已由總裁親簽', message: '哼，有乖乖來跟本總裁報備很不錯嘛。不管今天是什麼分數，你的每一天我都親自替你罩著吼嗚！', actionTip: '今天也辛苦了，明天繼續聽我的好好照顧自己 💌' }
         }
+      }
+    ];
+
+    // 全角色專屬衣櫃（6 隻小夥伴 × 4 套造型 = 24 套可購買服裝！）
+    const OUTFIT_CATALOG = [
+      // 1. 麻糬貓（傲嬌軟心）
+      {
+        id: 'cat_bell_collar', petId: 'mochi_cat', name: '鈴鐺水手領', icon: '🔔', price: 60,
+        desc: '柔粉水手小披領搭配金閃閃貓咪鈴鐺，可愛度爆表',
+        buyLine: '哼…叮叮噹噹的有夠顯眼喵。不過既然是你挑的，本喵就勉強收下吧。',
+        equipLine: '搖一下鈴鐺就是召喚本喵的意思…才、才不是馬上跑過來呢！'
+      },
+      {
+        id: 'cat_apron', petId: 'mochi_cat', name: '咖啡師小圍裙', icon: '☕', price: 100,
+        desc: '焦糖帆布圍裙與奶白短袖，胸口繡有迷你咖啡杯',
+        buyLine: '嘖，還想叫本喵幫你泡拿鐵？看在你付錢的份上，今天特調免單喵！',
+        equipLine: '歡迎光臨麻糬貓咖啡店～今天想喝一點認真還是滿滿的放鬆？'
+      },
+      {
+        id: 'cat_pajama', petId: 'mochi_cat', name: '雲朵格紋睡衣', icon: '🌙', price: 140,
+        desc: '芋泥紫格紋長袖睡衣與荷葉領邊，軟綿綿陪你早睡',
+        buyLine: '這、這麼軟的布料太犯規了吧……本喵要先瞇五分鐘測試一下喵。',
+        equipLine: '換上睡衣就代表該關燈啦，再不睡本喵就用尾巴把你捲進被窩！'
+      },
+      {
+        id: 'cat_cape', petId: 'mochi_cat', name: '傲嬌伯爵斗篷', icon: '🎩', price: 200,
+        desc: '酒紅絨面披風、金鍊胸針、白蕾絲領巾與金邊單片眼鏡！',
+        buyLine: '喵哈哈！這才配得上本喵高貴的身份嘛！今晚賞你特別蹭蹭一次！',
+        equipLine: '單片眼鏡就位～本伯爵宣布，今日份的壞運氣通通退散喵！'
+      },
+
+      // 2. 布丁柴（元氣熱血）
+      {
+        id: 'shiba_bandana', petId: 'pudding_shiba', name: '熱血三角領巾', icon: '🧣', price: 60,
+        desc: '珊瑚紅三角領巾印有白色小骨頭，瞬間衝勁十足！',
+        buyLine: '汪汪！！繫上領巾就覺得今天能多跑十圈，超帥氣的啦主人！',
+        equipLine: '紅色領巾迎風飄揚！今天的打卡任務交給布丁柴隊伍吧汪！'
+      },
+      {
+        id: 'shiba_jersey', petId: 'pudding_shiba', name: '01 號熱血球衣', icon: '🏀', price: 100,
+        desc: '天藍白邊運動背心，胸口大大的金色 01 號王牌背號',
+        buyLine: '哇嗚！我是你的 01 號王牌選手汪！快跟我擊掌啟動比賽吧！',
+        equipLine: '熱血球衣 ON！每完成一項小目標就替你歡呼得分一次汪！'
+      },
+      {
+        id: 'shiba_hoodie', petId: 'pudding_shiba', name: '焦糖布丁帽 T', icon: '🍯', price: 140,
+        desc: '奶油黃帽 T 配融化焦糖領邊，可愛又充滿元氣！',
+        buyLine: '穿上這件看起來更像一顆香噴噴的焦糖布丁了耶，不准咬我汪！',
+        equipLine: '軟呼呼又帥氣的布丁帽 T，今天走路都自帶跳躍音效囉！'
+      },
+      {
+        id: 'shiba_captain', petId: 'pudding_shiba', name: '啦啦隊長戰袍', icon: '🚩', price: 200,
+        desc: '紅白金應援外套、熱血髮帶與閃亮雙應援彩球！',
+        buyLine: '耶嘿！！終極應援模式覺醒啦！彩球揮起來，主人永遠是 MVP 汪！！',
+        equipLine: '一、二、三，加油！！本隊長全副武裝在這裡替你搖旗吶喊囉！'
+      },
+
+      // 3. 蜂蜜熊（暖心治癒）
+      {
+        id: 'bear_bib', petId: 'honey_bear', name: '蜂蜜小圍兜', icon: '🍯', price: 60,
+        desc: '奶黃荷葉邊圍兜兜，繡著金色蜂蜜滴與六角蜂巢',
+        buyLine: '呼嚕～謝謝你送我這麼可愛的圍兜，吃鬆餅不怕沾到毛茸茸囉。',
+        equipLine: '繫上小圍兜，今天也要記得準時吃飯、好好照顧自己唷。'
+      },
+      {
+        id: 'bear_vest', petId: 'honey_bear', name: '暖暖麻花背心', icon: '🧶', price: 100,
+        desc: '燕麥米 V 領針織背心配抹茶條紋，散發書卷暖意',
+        buyLine: '這件毛線背心像曬過太陽一樣暖呼呼的……好想抱抱謝謝你呀。',
+        equipLine: '今天適合配一杯熱可可或蜂蜜水，慢慢把事情做好就好囉。'
+      },
+      {
+        id: 'bear_overall', petId: 'honey_bear', name: '蜂蜜園丁吊帶褲', icon: '🌻', price: 140,
+        desc: '霧藍牛仔吊帶褲＋金黃圓扣＋胸前迷你蜂蜜罐口袋',
+        buyLine: '哇～穿上吊帶褲覺得可以幫你種出一大片溫柔的小花園呢！',
+        equipLine: '園丁熊報到！今天我們一起把心情跟生活都整理得舒服又整齊吧。'
+      },
+      {
+        id: 'bear_blanket', petId: 'honey_bear', name: '雲朵毛絨斗篷', icon: '🧸', price: 200,
+        desc: '超軟雲朵毛絨連帽斗篷＋小熊金扣，暖心擁抱升級！',
+        buyLine: '呼嚕……軟得像真的窩進雲朵裡一樣，現在抱你一定超級舒服的喔！',
+        equipLine: '雲朵斗篷張開雙手啦～累了隨時可以撲過來靠一下喔。'
+      },
+
+      // 4. 草莓兔（腦洞吃貨）
+      {
+        id: 'bunny_collar', petId: 'berry_bunny', name: '草莓花瓣領', icon: '🍓', price: 60,
+        desc: '白蕾絲花瓣小領片搭配鮮紅小草莓吊墜，甜度滿分',
+        buyLine: '蹦蹦！！這顆小草莓吊墜好像真的聞得到甜味耶，超喜歡！',
+        equipLine: '戴上花瓣領感覺自己變成了剛出爐的草莓奶油蛋糕啦～'
+      },
+      {
+        id: 'bunny_dress', petId: 'berry_bunny', name: '格紋草莓裙', icon: '🎀', price: 100,
+        desc: '粉紅格紋蓬蓬連身小洋裝配泡泡袖與蝴蝶結腰帶',
+        buyLine: '哇啊啊是夢幻格紋裙！！蹦蹦轉圈圈，裙擺飛起來像粉紅雲朵！',
+        equipLine: '今天適合去下午茶探險～快帶上我一起收集可愛瞬間吧！'
+      },
+      {
+        id: 'bunny_baker', petId: 'berry_bunny', name: '甜點師制服', icon: '🧁', price: 140,
+        desc: '奶白雙排扣甜點師服裝配粉紅圍裙與杯子蛋糕徽章',
+        buyLine: '草莓兔甜點屋開幕啦！第一份剛烤好的舒芙蕾當然先給主人吃！',
+        equipLine: '今天的烘焙秘訣是：加一勺開心、兩勺溫柔，再撒上滿滿好運！'
+      },
+      {
+        id: 'bunny_fairy', petId: 'berry_bunny', name: '草莓糖霜禮服', icon: '🪄', price: 200,
+        desc: '漸層粉莓蕾絲澎澎禮服、珍珠領鍊與夢幻小仙子翅膀！',
+        buyLine: '尖叫！！我居然真的長出粉紅小翅膀啦！！要飛去甜甜星球囉蹦蹦！',
+        equipLine: '揮揮魔法糖霜～祝你今天遇到的每件事都像草莓一樣又甜又順！'
+      },
+
+      // 5. 抹茶蛙（佛系哲學）
+      {
+        id: 'frog_leaf_bib', petId: 'matcha_frog', name: '荷葉小披肩', icon: '🍃', price: 60,
+        desc: '碧綠脈絡荷葉披肩與圓潤露珠扣，清新自然呱',
+        buyLine: '呱～裁一片晨露荷葉當披肩，既環保又頗有雅趣。多謝主人。',
+        equipLine: '心如止水，身披荷葉。今天依然是從容不迫的一天呱。'
+      },
+      {
+        id: 'frog_raincoat', petId: 'matcha_frog', name: '嫩黃小雨衣', icon: '🌧', price: 100,
+        desc: '亮眼鵝黃防水雨衣配天空藍扣子與迷你小水滴貼章',
+        buyLine: '呱！這抹嫩黃襯得我的綠皮膚很明亮嘛，下雨天也不怕出門啦。',
+        equipLine: '落雨聲是最天然的白噪音，穿著小雨衣一起聽雨看雲吧呱。'
+      },
+      {
+        id: 'frog_haori', petId: 'matcha_frog', name: '和風抹茶羽織', icon: '🍵', price: 140,
+        desc: '深抹茶雲紋和風羽織外套與金色紐結，禪意拉滿',
+        buyLine: '好一件雅致的抹茶羽織…配上一杯熱茶與三色糰子，實乃人生至福呱。',
+        equipLine: '羽織上身，財氣自聚。今天的消費記得保持理性與優雅喔。'
+      },
+      {
+        id: 'frog_wizard', petId: 'matcha_frog', name: '佛系星月長袍', icon: '✨', price: 200,
+        desc: '靛藍星月智者長袍、金色星紋與懸浮發光小抹茶杯！',
+        buyLine: '呱哦～星辰與茶香同在。看來我距離宇宙省錢真理又更進一步了。',
+        equipLine: '占卜結果：今天只要少焦慮一分、多休息一刻，好運便會不請自來。'
+      },
+
+      // 6. 小恐龍 嘟總（霸道總裁 — 完整保留原本 4 套 ID 與價格！）
+      {
+        id: 'dino_tee', petId: 'ceo_dino', name: '奶兇條紋 T 恤', icon: '👕', price: 60,
+        desc: '露出圓肚皮的清爽條紋短袖，胸口還有小愛心',
+        buyLine: '哼，這件條紋 T 恤勉強合格啦！……至少肚肚不會著涼了吼。',
+        equipLine: '今天走輕鬆休閒路線！快誇本總裁這件小愛心很帥氣吼。'
+      },
+      {
+        id: 'dino_pajama', petId: 'ceo_dino', name: '柔棉星星睡衣', icon: '🌙', price: 100,
+        desc: '寶寶藍滿版小星星襯衫睡衣，超適合早睡休息',
+        buyLine: '哇……軟綿綿的星星睡衣！本總裁正式宣佈今晚提早休會睡覺吼～',
+        equipLine: '換上睡衣啦，等一下乖乖跟我一起蓋好被子休息不准熬夜！'
+      },
+      {
+        id: 'dino_hoodie', petId: 'ceo_dino', name: '奶油黃帽 T', icon: '🧥', price: 140,
+        desc: '寬鬆暖黃連帽衛衣配粉紅抽繩與袋鼠大口袋',
+        buyLine: '這件奶油黃帽 T 挺潮的嘛！口袋剛好拿來偷偷藏蜂蜜鬆餅吼嗚！',
+        equipLine: '酷酷又暖呼呼的帽 T 模式啟動，今天一起帥氣制霸清單吧！'
+      },
+      {
+        id: 'dino_ceo_suit', petId: 'ceo_dino', name: '霸總西裝套裝', icon: '🕴️', price: 200,
+        desc: '深灰西裝背心、紅領帶、金手錶與額頭金邊墨鏡！',
+        buyLine: '終於買下本總裁的戰袍啦！！墨鏡、金錶、西裝一次到位，霸氣回歸吼嗚！',
+        equipLine: '金邊墨鏡已就位！今天所有行程通通交給本總裁簽約承包！'
       }
     ];
 
@@ -1062,10 +1227,12 @@
     let petQuoteText = '';
     let petTempAnim = '';
     let audioReady = false;
-    let gachaSession = null; // 目前進行中的盲盒開箱狀態
-    let gcalSyncing = false; // Google 日曆同步中狀態
+    let gachaSession = null;
+    let gcalSyncing = false;
     let gcalModalOpen = false;
-    let gcalModalTab = 'sync'; // 'sync' | 'export'
+    let wardrobeModalOpen = false;
+    let selectedWardrobePetId = null;
+    let gcalModalTab = 'sync';
 
     function getLocalDateStr(d = new Date()) {
       const y = d.getFullYear();
@@ -1125,7 +1292,50 @@
       return Math.round(((pet.weight || 10) / total) * 100);
     }
 
-    // 初始空白狀態：無預設紀錄、0 金幣、未孵化神秘蛋，讓使用者完全由零開始
+    // 衣櫃查詢與每隻角色獨立穿搭輔助函式
+    function getOutfitInfo(outfitId) {
+      if (!outfitId) return null;
+      return OUTFIT_CATALOG.find(o => o.id === outfitId) || null;
+    }
+
+    function getOutfitsForPet(petId) {
+      return OUTFIT_CATALOG.filter(o => o.petId === petId);
+    }
+
+    function getPetEquippedOutfit(petId) {
+      if (!petId || !state?.pets) return null;
+      if (state.pets.equippedOutfits && Object.prototype.hasOwnProperty.call(state.pets.equippedOutfits, petId)) {
+        return state.pets.equippedOutfits[petId] || null;
+      }
+      if (petId === 'ceo_dino') return state.pets.equippedOutfit || null;
+      return null;
+    }
+
+    function getSelectedWardrobePetId() {
+      if (selectedWardrobePetId && PET_CATALOG.some(p => p.id === selectedWardrobePetId)) {
+        return selectedWardrobePetId;
+      }
+      if (state?.pets?.activeId && PET_CATALOG.some(p => p.id === state.pets.activeId)) {
+        return state.pets.activeId;
+      }
+      if (state?.pets?.unlocked?.length) {
+        return state.pets.unlocked[0];
+      }
+      return PET_CATALOG[0].id;
+    }
+
+    function getOwnedOutfitCountForPet(petId) {
+      const owned = state?.pets?.ownedOutfits || [];
+      return getOutfitsForPet(petId).filter(o => owned.includes(o.id)).length;
+    }
+
+    function createEmptyEquippedOutfits() {
+      const map = {};
+      PET_CATALOG.forEach(p => { map[p.id] = null; });
+      return map;
+    }
+
+    // 初始空白狀態：無預設紀錄、0 金幣、未孵化神秘蛋
     function createDefaultState() {
       const today = getLocalDateStr();
 
@@ -1141,7 +1351,7 @@
         dailyRewards: {},
         selectedDate: today,
         pets: {
-          activeId: null, // 一開始是尚未孵化的神秘蛋
+          activeId: null,
           unlocked: [],
           pulls: 0,
           pityCount: 0,
@@ -1149,6 +1359,9 @@
           pullHistory: [],
           equippedAcc: null,
           ownedAcc: ['sprout'],
+          equippedOutfit: null, // 向下相容：鏡像 ceo_dino 目前穿搭
+          equippedOutfits: createEmptyEquippedOutfits(), // 全 6 隻角色獨立目前穿搭
+          ownedOutfits: [],
           placedDecor: [],
           ownedDecor: ['plant'],
           snacks: { milk: 0, dango: 0, pancake: 0 },
@@ -1179,11 +1392,27 @@
       };
     }
 
+    function normalizePetsWardrobe(petsObj) {
+      if (!petsObj) return;
+      if (!Array.isArray(petsObj.ownedOutfits)) petsObj.ownedOutfits = [];
+      const baseMap = createEmptyEquippedOutfits();
+      if (petsObj.equippedOutfits && typeof petsObj.equippedOutfits === 'object') {
+        Object.keys(baseMap).forEach(pid => {
+          baseMap[pid] = petsObj.equippedOutfits[pid] || null;
+        });
+      }
+      // 向下相容舊紀錄：將舊的 equippedOutfit 自動遷移到 ceo_dino
+      if (!baseMap.ceo_dino && petsObj.equippedOutfit) {
+        baseMap.ceo_dino = petsObj.equippedOutfit;
+      }
+      petsObj.equippedOutfits = baseMap;
+      petsObj.equippedOutfit = baseMap.ceo_dino || null;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          // 清除舊版示範資料鍵名，確保第一次開啟即為全空白
           try {
             localStorage.removeItem('mofu_life_diary_v1');
             localStorage.removeItem('mofu_life_diary_v2');
@@ -1203,10 +1432,14 @@
             ...(parsed.pets || {}),
             stars: { ...(parsed.pets?.stars || {}) },
             pullHistory: Array.isArray(parsed.pets?.pullHistory) ? parsed.pets.pullHistory : [],
+            ownedOutfits: Array.isArray(parsed.pets?.ownedOutfits) ? parsed.pets.ownedOutfits : [],
+            equippedOutfit: parsed.pets?.equippedOutfit || null,
+            equippedOutfits: { ...createEmptyEquippedOutfits(), ...(parsed.pets?.equippedOutfits || {}) },
             snacks: { ...def.pets.snacks, ...(parsed.pets?.snacks || {}) },
             stats: { ...def.pets.stats, ...(parsed.pets?.stats || {}) }
           }
         };
+        normalizePetsWardrobe(state.pets);
         if (!Array.isArray(state.pets.unlocked)) state.pets.unlocked = [];
         if (state.pets.unlocked.length === 0) state.pets.activeId = null;
         if (!Array.isArray(state.schedules)) state.schedules = [];
@@ -1215,7 +1448,6 @@
           important: Boolean(s.important),
           order: typeof s.order === 'number' ? s.order : idx
         }));
-        // 相容舊版備份：補齊 Google 日曆單向同步設定欄位
         state.gcal = {
           ...def.gcal,
           ...(parsed.gcal || {}),
@@ -1418,22 +1650,20 @@
       return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fallback;
     }
 
-    // 前端備用：Google 日曆單一活動色號 (1–11) 對照表
     const GCAL_EVENT_COLOR_MAP = {
-      '1':  '#7986CB', // Lavender 淺紫藍
-      '2':  '#33B679', // Sage 鼠尾草綠
-      '3':  '#8E24AA', // Grape 葡萄紫
-      '4':  '#E67C73', // Flamingo 珊瑚粉
-      '5':  '#F6BF26', // Banana 香蕉黃
-      '6':  '#F4511E', // Tangerine 橙色（生日常用）
-      '7':  '#039BE5', // Peacock 孔雀藍
-      '8':  '#616161', // Graphite 石墨灰
-      '9':  '#3F51B5', // Blueberry 藍莓藍
-      '10': '#0B8043', // Basil 羅勒綠
-      '11': '#D50000'  // Tomato 番茄紅
+      '1':  '#7986CB',
+      '2':  '#33B679',
+      '3':  '#8E24AA',
+      '4':  '#E67C73',
+      '5':  '#F6BF26',
+      '6':  '#F4511E',
+      '7':  '#039BE5',
+      '8':  '#616161',
+      '9':  '#3F51B5',
+      '10': '#0B8043',
+      '11': '#D50000'
     };
 
-    // 將色碼轉為柔和透明底色／邊框色
     function hexToRgba(hex, alpha = 0.16) {
       let clean = safeColorHex(hex, '#7BC4FA').replace('#', '');
       if (clean.length === 3 || clean.length === 4) {
@@ -1448,7 +1678,6 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    // 過亮的顏色（如黃色、淺藍）自動略微壓深，確保時間文字清晰可讀
     function getGCalLabelColor(hex) {
       let clean = safeColorHex(hex, '#7BC4FA').replace('#', '');
       if (clean.length === 3 || clean.length === 4) {
@@ -1468,7 +1697,6 @@
       return `#${clean}`;
     }
 
-    // 取得 Google 日曆活動顏色（優先使用 Apps Script 回傳色碼，缺漏時改查 colorId 對照表）
     function getGCalEventColor(ev) {
       if (!ev) return '#7BC4FA';
       const rawColor = String(ev.color || '').trim();
@@ -1497,26 +1725,21 @@
         ' * 部署：script.google.com → 部署 → 新增部署作業 → 網頁應用程式 → 存取權限選「任何人」',
         ' */',
         '',
-        '// 選填：自訂同步密碼（需與手帳內設定一致；留空則不檢查）',
         `const SECRET_KEY = ${keyLiteral};`,
-        '',
-        '// true = 讀取帳號下所有未隱藏的日曆（工作、私人、家庭都會顯示）；false = 僅讀取預設主日曆',
         'const INCLUDE_ALL_CALENDARS = true;',
         '',
-        '// Google 日曆單一活動色號 (1–11) 對照表，會優先於整個日曆的預設底色',
-        "// 想把橙色改粉嫩一點，可把 '6' 改成 '#FF9F43' 後重新部署「新版本」",
         'const EVENT_COLOR_MAP = {',
-        "  '1':  '#7986CB', // Lavender 淺紫藍",
-        "  '2':  '#33B679', // Sage 鼠尾草綠",
-        "  '3':  '#8E24AA', // Grape 葡萄紫",
-        "  '4':  '#E67C73', // Flamingo 珊瑚粉",
-        "  '5':  '#F6BF26', // Banana 香蕉黃",
-        "  '6':  '#F4511E', // Tangerine 橙色（生日常用）",
-        "  '7':  '#039BE5', // Peacock 孔雀藍",
-        "  '8':  '#616161', // Graphite 石墨灰",
-        "  '9':  '#3F51B5', // Blueberry 藍莓藍",
-        "  '10': '#0B8043', // Basil 羅勒綠",
-        "  '11': '#D50000'  // Tomato 番茄紅",
+        "  '1':  '#7986CB',",
+        "  '2':  '#33B679',",
+        "  '3':  '#8E24AA',",
+        "  '4':  '#E67C73',",
+        "  '5':  '#F6BF26',",
+        "  '6':  '#F4511E',",
+        "  '7':  '#039BE5',",
+        "  '8':  '#616161',",
+        "  '9':  '#3F51B5',",
+        "  '10': '#0B8043',",
+        "  '11': '#D50000'",
         '};',
         '',
         'function resolveEventColor_(ev, calColor) {',
@@ -1533,14 +1756,12 @@
         '    if (SECRET_KEY && params.key !== SECRET_KEY) {',
         "      return jsonOutput({ ok: false, error: '同步密碼不正確，請檢查網頁設定' });",
         '    }',
-        '',
         '    var past = clampInt(params.past, 0, 90, 7);',
         '    var future = clampInt(params.future, 1, 180, 60);',
         "    var defaultTz = Session.getScriptTimeZone() || CalendarApp.getDefaultCalendar().getTimeZone() || 'Asia/Hong_Kong';",
         '    var now = new Date();',
         '    var rangeStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - past, 0, 0, 0);',
         '    var rangeEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + future + 1, 0, 0, 0);',
-        '',
         '    var calendars = [];',
         '    if (INCLUDE_ALL_CALENDARS) {',
         '      var all = CalendarApp.getAllCalendars();',
@@ -1553,7 +1774,6 @@
         '      var defCal = CalendarApp.getDefaultCalendar();',
         '      if (defCal) calendars.push(defCal);',
         '    }',
-        '',
         '    var items = [];',
         '    var seen = {};',
         '    for (var c = 0; c < calendars.length; c++) {',
@@ -1562,12 +1782,10 @@
         "      var calColor = cal.getColor() || '#7BC4FA';",
         '      var tz = (cal.getTimeZone && cal.getTimeZone()) || defaultTz;',
         '      var events = cal.getEvents(rangeStart, rangeEnd);',
-        '',
         '      for (var j = 0; j < events.length; j++) {',
         '        var ev = events[j];',
         '        var allDay = ev.isAllDayEvent();',
         "        var sDate, eDate, startStr = '', endStr = '';",
-        '',
         '        if (allDay) {',
         '          var as = ev.getAllDayStartDate();',
         '          var ae = ev.getAllDayEndDate();',
@@ -1584,13 +1802,10 @@
         "          endStr = Utilities.formatDate(et, tz, 'HH:mm');",
         '        }',
         '        if (eDate < sDate) eDate = sDate;',
-        '',
         "        var dedupKey = ev.getId() + '|' + sDate + '|' + startStr;",
         '        if (seen[dedupKey]) continue;',
         '        seen[dedupKey] = true;',
-        '',
         '        var evColorInfo = resolveEventColor_(ev, calColor);',
-        '',
         '        items.push({',
         '          id: ev.getId(),',
         "          title: ev.getTitle() || '（無標題行程）',",
@@ -1607,13 +1822,11 @@
         '        });',
         '      }',
         '    }',
-        '',
         '    items.sort(function (a, b) {',
         '      if (a.date !== b.date) return a.date.localeCompare(b.date);',
         '      if (a.allDay !== b.allDay) return a.allDay ? -1 : 1;',
         "      return (a.start || '').localeCompare(b.start || '');",
         '    });',
-        '',
         '    return jsonOutput({',
         '      ok: true,',
         '      timeZone: defaultTz,',
@@ -1875,6 +2088,7 @@
     function openCalendarSyncModal(initialTab = null) {
       if (initialTab) gcalModalTab = initialTab;
       gcalModalOpen = true;
+      wardrobeModalOpen = false;
       const g = state.gcal || {};
       const selDate = state.selectedDate || getLocalDateStr();
       const monthPrefix = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}`;
@@ -1889,7 +2103,6 @@
         hideDefaultButtons: true,
         html: `
           <div class="space-y-3.5">
-            <!-- 分頁切換：單向同步 vs 匯出 .ics -->
             <div class="grid grid-cols-2 gap-1.5 bg-cream p-1 rounded-2xl border border-borderwarm">
               <button type="button" onclick="switchGCalModalTab('sync')" class="cute-btn py-2 rounded-xl text-xs font-bold ${gcalModalTab === 'sync' ? 'bg-white shadow text-cocoa' : 'text-cocoa-soft'}">
                 📱 手機讀取（同步）
@@ -1901,7 +2114,6 @@
 
             ${gcalModalTab === 'sync' ? `
               <div class="space-y-3">
-                <!-- 狀態列 -->
                 <div class="rounded-2xl px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 border ${
                   g.lastError ? 'bg-rose-50 border-rose-200 text-rose-600' : hasUrl ? 'bg-matcha-light/60 border-matcha/50 text-cocoa' : 'bg-skysoft-light/65 border-skysoft/50 text-cocoa'
                 }">
@@ -1913,7 +2125,6 @@
                   </span>
                 </div>
 
-                <!-- Apps Script 網址與密碼設定 -->
                 <div class="space-y-2.5">
                   <div>
                     <label class="block text-xs font-bold text-cocoa-soft mb-1">Google Apps Script Web App 網址（以 /exec 結尾）</label>
@@ -1943,7 +2154,6 @@
                   </label>
                 </div>
 
-                <!-- 同步與儲存按鈕 -->
                 <div class="flex gap-2">
                   <button type="button" onclick="saveGCalSettingsOnly()" class="cute-btn btn-cream py-2.5 px-3.5 rounded-2xl text-xs font-bold shrink-0">💾 儲存</button>
                   <button type="button" onclick="triggerGCalSyncFromModal()" ${gcalSyncing ? 'disabled' : ''} class="cute-btn btn-sky flex-1 py-2.5 rounded-2xl text-xs font-bold ${gcalSyncing ? 'opacity-70' : ''}">
@@ -1951,7 +2161,6 @@
                   </button>
                 </div>
 
-                <!-- 可收合：首次 5 分鐘設定教學與一鍵複製 Apps Script -->
                 <details class="rounded-2xl bg-cream/80 border border-borderwarm p-3 text-xs text-cocoa" ${hasUrl ? '' : 'open'}>
                   <summary class="font-bold cursor-pointer select-none">📖 首次設定教學（一鍵複製程式碼）</summary>
                   <div class="mt-2.5 space-y-2 leading-relaxed text-[11px] text-cocoa-soft">
@@ -2196,6 +2405,20 @@
       const hour = new Date().getHours();
       const allHabitsDone = state.habits.length > 0 && (state.habitLogs[today] || []).length >= state.habits.length;
       const hasExpenseToday = state.expenses.some(e => e.date === today);
+      const equippedId = getPetEquippedOutfit(pet.id);
+      const ownForPet = getOwnedOutfitCountForPet(pet.id);
+
+      // 小恐龍還沒穿衫時，保留經典傲嬌提醒
+      if (pet.id === 'ceo_dino' && !equippedId) {
+        if (ownForPet > 0) {
+          return '哼，本總裁的衣櫃裡已經有新衫啦，快幫我挑一件穿上吼！';
+        }
+        return '哼！本總裁現在還光溜溜沒著衫……快賺金幣去「衣櫃」幫我買新衫吼！';
+      }
+
+      if (!equippedId && ownForPet > 0 && Math.random() < 0.35) {
+        return `我的專屬衣櫃裡有 ${ownForPet} 套新衫唷，要不要幫我挑一件穿上？`;
+      }
 
       if (pStats.hunger < 45 && sit.hungry) return sit.hungry;
       if (allHabitsDone && sit.allDone) return sit.allDone;
@@ -2233,7 +2456,6 @@
         spawnFloatingText(label || `+${coins} 金幣`, x, y - 10, '#E5A429');
       }
 
-      // 剛從「不夠抽蛋」跨到「夠抽蛋」時給一個超開心的提示！
       const nextCost = getNextPullCost();
       if (prevCoins < nextCost && state.coins >= nextCost && (isEggMode() || state.pets.unlocked.length < PET_CATALOG.length)) {
         setTimeout(() => {
@@ -2252,7 +2474,7 @@
           title: '🎉 小可愛升級啦！',
           html: `
             <div class="text-center space-y-3 py-2">
-              <div class="w-36 h-36 mx-auto">${renderPetSVG(activePet.id, { acc: state.pets.equippedAcc, state: 'happy' })}</div>
+              <div class="w-36 h-36 mx-auto">${renderPetSVG(activePet.id, { acc: state.pets.equippedAcc, outfit: getPetEquippedOutfit(activePet.id), state: 'happy' })}</div>
               <p class="text-lg font-bold text-cocoa">${esc(activePet.name)} 升到 <span class="text-peach">Lv.${pStats.level}</span> 了！</p>
               <p class="text-sm text-cocoa-soft">因為你的認真打卡與生活記錄，小可愛變得更加閃閃發光 ✨</p>
               <div class="inline-flex items-center gap-1.5 bg-honey-light px-4 py-1.5 rounded-full border border-honey font-bold text-sm">
@@ -2295,7 +2517,7 @@
     }
 
     /*************************************************************************
-     * 原創 SVG 繪圖：神秘蛋、萌寵本體、頭飾與小屋擺設
+     * 原創 SVG 繪圖：神秘蛋、6 隻萌寵本體、24 套角色專屬服裝、頭飾與小屋擺設
      *************************************************************************/
     function renderEggSVG(opts = {}) {
       const {
@@ -2326,37 +2548,457 @@
 
       return `
         <svg viewBox="0 0 160 156" class="${className}" xmlns="http://www.w3.org/2000/svg">
-          <!-- 地面軟陰影與稻草小窩 -->
           <ellipse cx="80" cy="144" rx="52" ry="9" fill="#5B4636" opacity="0.1"/>
           <ellipse cx="80" cy="134" rx="46" ry="13" fill="#F2CFA0" stroke="#5B4636" stroke-width="2.8"/>
           <path d="M40 132 Q55 142 80 142 Q105 142 120 132" fill="none" stroke="#D9A86C" stroke-width="3" stroke-linecap="round"/>
           <path d="M46 130 L34 123 M114 130 L126 124 M62 142 L58 148 M98 142 L102 148" stroke="#5B4636" stroke-width="2.2" stroke-linecap="round"/>
-
           ${sparkles}
-
-          <!-- 可愛蛋殼本體 -->
           <path d="M80 22 C48 22 30 68 30 100 C30 128 52 138 80 138 C108 138 130 128 130 100 C130 68 112 22 80 22 Z"
                 fill="${shell}" stroke="#5B4636" stroke-width="3.4" stroke-linejoin="round"/>
-          <!-- 反光高光 -->
           <ellipse cx="56" cy="58" rx="7" ry="15" transform="rotate(24 56 58)" fill="#FFFFFF" opacity="0.68"/>
-          <!-- 粉嫩波點與蝴蝶結 -->
           <circle cx="106" cy="60" r="9.5" fill="${spot}" opacity="0.82"/>
           <circle cx="114" cy="96" r="6.5" fill="${spot}" opacity="0.65"/>
           <circle cx="48" cy="108" r="10.5" fill="#FFE3EA" opacity="0.9"/>
           <circle cx="80" cy="116" r="7" fill="#FFF2CC" opacity="0.9"/>
-          <!-- 中央問號小標籤 -->
           ${mystery ? `
             <text x="80" y="96" text-anchor="middle" font-size="36" font-weight="700" fill="#5B4636" opacity="0.68" font-family="Fredoka, sans-serif">?</text>
           ` : ''}
-          <!-- 可愛蝴蝶結緞帶 -->
           <g transform="translate(80, 29)">
             <path d="M0 0 C-14 -10 -18 8 0 3 Z" fill="#FF8BA7" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
             <path d="M0 0 C14 -10 18 8 0 3 Z" fill="#FF9BB4" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
             <circle cx="0" cy="1.5" r="4" fill="#FFE3EA" stroke="#5B4636" stroke-width="2.1"/>
           </g>
-          <!-- 破殼裂紋 -->
           ${cracks}
         </svg>`;
+    }
+
+    // 全部 6 隻角色的專屬服裝 SVG 圖層
+    function renderPetOutfitSVG(petId, outfitId) {
+      if (petId === 'ceo_dino') {
+        switch (outfitId) {
+          case 'dino_tee':
+            return `
+              <path d="M44 103 Q80 109 116 103 L121 126 Q80 132 39 126 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M42 110 Q80 116 118 110" fill="none" stroke="#85C7F2" stroke-width="4.2"/>
+              <path d="M40 118 Q80 124 120 118" fill="none" stroke="#85C7F2" stroke-width="4.2"/>
+              <path d="M45 103 Q80 109 115 103" fill="none" stroke="#F493A7" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M97 110.5 C95.5 108 92 108.5 92 111.5 C92 114 97 117 97 117 C97 117 102 114 102 111.5 C102 108.5 98.5 108 97 110.5 Z" fill="#FF7C9C" stroke="#5B4636" stroke-width="1.3"/>
+              <path d="M46 103 L28 110 L32 121 L46 115 Z" fill="#85C7F2" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="34" cy="122" r="5" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.2"/>
+              <path d="M114 103 L132 110 L128 121 L114 115 Z" fill="#85C7F2" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="126" cy="122" r="5" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.2"/>
+            `;
+          case 'dino_pajama':
+            return `
+              <path d="M43 103 Q80 109 117 103 L123 132 Q80 138 37 132 Z" fill="#CFE8FC" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M62 103 L79 109 L70 115 L58 106 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M98 103 L81 109 L90 115 L102 106 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.9" stroke-linejoin="round"/>
+              <line x1="80" y1="109" x2="80" y2="134" stroke="#7BAFD4" stroke-width="2"/>
+              <circle cx="80" cy="115" r="2.1" fill="#FFFDF5" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="80" cy="122.5" r="2.1" fill="#FFFDF5" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="80" cy="130" r="2.1" fill="#FFFDF5" stroke="#5B4636" stroke-width="1.2"/>
+              <path d="M56 119 L57.4 122 L60.5 122.4 L58.2 124.5 L58.8 127.6 L56 126.1 L53.2 127.6 L53.8 124.5 L51.5 122.4 L54.6 122 Z" fill="#FFD66B" stroke="#D9A338" stroke-width="0.9"/>
+              <path d="M104 116 L105.2 118.6 L108 119 L105.9 120.8 L106.5 123.5 L104 122.1 L101.5 123.5 L102.1 120.8 L100 119 L102.8 118.6 Z" fill="#FFD66B" stroke="#D9A338" stroke-width="0.9"/>
+              <circle cx="67" cy="129" r="1.8" fill="#FFFDF5"/>
+              <circle cx="94" cy="128" r="1.8" fill="#FFFDF5"/>
+              <path d="M93 124 H108 V130.5 Q100.5 133.5 93 130.5 Z" fill="#B5DAFA" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M44 105 C31 108 25 118 33 127 L43 123 C39 119 41 114 47 112 Z" fill="#CFE8FC" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="38" cy="125" r="4.6" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.1"/>
+              <path d="M116 105 C129 108 135 118 127 127 L117 123 C121 119 119 114 113 112 Z" fill="#CFE8FC" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="122" cy="125" r="4.6" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.1"/>
+            `;
+          case 'dino_hoodie':
+            return `
+              <path d="M42 103 Q80 110 118 103 L123 133 Q80 140 37 133 Z" fill="#FFE08A" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M39 128 Q80 135 121 128 L122 133 Q80 140 38 133 Z" fill="#F6C85A" stroke="#5B4636" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M51 102 Q80 113 109 102 Q103 109 80 110 Q57 109 51 102 Z" fill="#F6C85A" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M71 108 L68 120.5 M89 108 L92 120.5" stroke="#FF8BA7" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="68" cy="121.2" r="2.2" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="92" cy="121.2" r="2.2" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.2"/>
+              <path d="M60 120 H100 L105 130 H55 Z" fill="#F6C85A" stroke="#5B4636" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M44 104 C29 108 24 119 32 128 L44 123 C39 119 41 114 47 112 Z" fill="#FFE08A" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="38" cy="126" r="4.8" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.2"/>
+              <path d="M116 104 C131 108 136 119 128 128 L116 123 C121 119 119 114 113 112 Z" fill="#FFE08A" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="122" cy="126" r="4.8" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.2"/>
+            `;
+          case 'dino_ceo_suit':
+            return `
+              <path d="M62 103 L98 103 L90 125 L70 125 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+              <polygon points="75.5,105 84.5,105 82.5,110 77.5,110" fill="#D84B5A" stroke="#5B4636" stroke-width="1.5" stroke-linejoin="round"/>
+              <polygon points="77.5,110 82.5,110 84.5,122 80,127 75.5,122" fill="#E35665" stroke="#5B4636" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M46 105 C53 102 64 102 68 104 L76 128 C64 132 49 130 43 122 C43 114 44 108 46 105 Z" fill="#454F61" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M114 105 C107 102 96 102 92 104 L84 128 C96 132 111 130 117 122 C117 114 116 108 114 105 Z" fill="#454F61" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M62 103 L73 103 L75 111 L65 108 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M98 103 L87 103 L85 111 L95 108 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M45 112 Q70 107 98 116 C102 120 99 126 93 126 Q66 120 45 123 C39 122 40 114 45 112 Z" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M115 112 Q90 107 62 116 C58 120 61 126 67 126 Q94 120 115 123 C121 122 120 114 115 112 Z" fill="#B2DDB0" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="85" y="112" width="5.5" height="12.5" rx="2" fill="#E3B34C" stroke="#5B4636" stroke-width="1.5"/>
+              <circle cx="87.8" cy="118.2" r="5" fill="#FFFDF5" stroke="#D49B2A" stroke-width="2"/>
+              <path d="M87.8 118.2 L87.8 115.6 M87.8 118.2 L90 119.2" stroke="#5B4636" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M48 53 L37 59" stroke="#C58F2B" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M112 53 L123 59" stroke="#C58F2B" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M48 50 Q62 47 75 51 L73 61 Q61 65 50 60 Z" fill="#464E59" stroke="#D9A338" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M85 51 Q98 47 112 50 L110 60 Q99 65 87 61 Z" fill="#464E59" stroke="#D9A338" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M75 53 Q80 51 85 53" fill="none" stroke="#D9A338" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M54 53 L60 58 M91 53 L97 58" stroke="#FFFFFF" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+            `;
+          default:
+            return `
+              <path d="M38 106 C25 109 23 121 35 125 L43 123 C35 119 36 113 42 111 Z" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.7" stroke-linejoin="round"/>
+              <circle cx="43" cy="122" r="5" fill="#B2DDB0" stroke="#5B4636" stroke-width="2.3"/>
+              <path d="M122 106 C135 109 137 121 125 125 L117 123 C125 119 124 113 118 111 Z" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.7" stroke-linejoin="round"/>
+              <circle cx="117" cy="122" r="5" fill="#B2DDB0" stroke="#5B4636" stroke-width="2.3"/>
+            `;
+        }
+      }
+
+      if (!outfitId) return '';
+
+      if (petId === 'mochi_cat') {
+        switch (outfitId) {
+          case 'cat_bell_collar':
+            return `
+              <!-- 柔粉水手披領 -->
+              <path d="M40 102 Q80 112 120 102 L126 117 Q103 128 80 121 Q57 128 34 117 Z" fill="#FFD1DC" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M42 112 Q59 121 76 116 M118 112 Q101 121 84 116" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M44 102 Q80 112 116 102" fill="none" stroke="#FF6B93" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 蝴蝶結與金鈴鐺 -->
+              <path d="M80 109 L68 118 L73 122 L80 113 L87 122 L92 118 Z" fill="#FF7C9C" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="80" cy="113" r="6.8" fill="#FFD666" stroke="#5B4636" stroke-width="2.2"/>
+              <path d="M74 112 Q80 110 86 112" fill="none" stroke="#C88D1D" stroke-width="1.5"/>
+              <circle cx="80" cy="115.2" r="1.8" fill="#5B4636"/>
+              <line x1="80" y1="115.2" x2="80" y2="119.5" stroke="#5B4636" stroke-width="1.6"/>
+              <circle cx="77.8" cy="110.5" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+            `;
+          case 'cat_apron':
+            return `
+              <!-- 奶白內搭衫 -->
+              <path d="M36 103 Q80 110 124 103 L127 129 Q80 136 33 129 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- 焦糖咖啡帆布圍裙 -->
+              <path d="M51 104 H109 L116 135 Q80 141 44 135 Z" fill="#B77F52" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M54 102 L53 108 M106 102 L107 108" stroke="#8C5C38" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M65 121 H95 V132 Q80 135 65 132 Z" fill="#C99364" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- 胸前迷你咖啡杯刺繡 -->
+              <path d="M74 112 H86 V117 Q80 120 74 117 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M86 113 Q89.5 113 89.5 115.5 Q89.5 117.5 86 117.5" fill="none" stroke="#FFFDF8" stroke-width="1.6"/>
+              <path d="M78 109.5 Q77 107.5 79 106.5 M82 109.5 Q83 107.5 81 106.5" fill="none" stroke="#FFF2CC" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- 短袖與小貓手 -->
+              <path d="M38 104 L25 114 L32 123 L43 115 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="31" cy="123" r="4.5" fill="#FFF8EE" stroke="#5B4636" stroke-width="2"/>
+              <path d="M122 104 L135 114 L128 123 L117 115 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="129" cy="123" r="4.5" fill="#FFF8EE" stroke="#5B4636" stroke-width="2"/>
+            `;
+          case 'cat_pajama':
+            return `
+              <!-- 芋泥紫雲朵格紋睡衣 -->
+              <path d="M35 103 Q80 109 125 103 L129 135 Q80 142 31 135 Z" fill="#DCD2FA" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M52 106 V136 M66 107 V137 M94 107 V137 M108 106 V136 M36 116 H124 M34 126 H126" stroke="#B69CF6" stroke-width="2.2" opacity="0.45"/>
+              <!-- 白色荷葉領 -->
+              <path d="M46 103 Q57 114 68 106 Q80 116 92 106 Q103 114 114 103 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="80" y1="111" x2="80" y2="138" stroke="#9B81DE" stroke-width="2"/>
+              <circle cx="80" cy="118" r="2.2" fill="#FFE082" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="80" cy="125" r="2.2" fill="#FFE082" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="80" cy="132" r="2.2" fill="#FFE082" stroke="#5B4636" stroke-width="1.2"/>
+              <!-- 軟綿長袖 -->
+              <path d="M37 105 C23 110 21 122 30 130 L40 124 C35 119 37 114 43 112 Z" fill="#DCD2FA" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="34" cy="127" r="4.4" fill="#FFF8EE" stroke="#5B4636" stroke-width="2"/>
+              <path d="M123 105 C137 110 139 122 130 130 L120 124 C125 119 123 114 117 112 Z" fill="#DCD2FA" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="126" cy="127" r="4.4" fill="#FFF8EE" stroke="#5B4636" stroke-width="2"/>
+            `;
+          case 'cat_cape':
+            return `
+              <!-- 酒紅絨面伯爵斗篷 -->
+              <path d="M32 103 Q80 111 128 103 L134 135 Q106 144 80 137 Q54 144 26 135 Z" fill="#9E2D4A" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M27 130 Q54 139 80 132 Q106 139 133 130" fill="none" stroke="#F4CB6A" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- 白蕾絲領巾 -->
+              <path d="M67 105 H93 L86 125 L80 129 L74 125 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M71 112 H89 M73 118 H87" stroke="#E8DFDC" stroke-width="1.6"/>
+              <!-- 金扣鍊與紅寶石 -->
+              <path d="M60 107 Q80 117 100 107" fill="none" stroke="#F4CB6A" stroke-width="2.4"/>
+              <circle cx="60" cy="107" r="3.6" fill="#F4CB6A" stroke="#5B4636" stroke-width="1.6"/>
+              <circle cx="100" cy="107" r="3.6" fill="#F4CB6A" stroke="#5B4636" stroke-width="1.6"/>
+              <circle cx="80" cy="111" r="3.2" fill="#FF6B93" stroke="#F4CB6A" stroke-width="1.6"/>
+              <!-- 優雅單片金邊眼鏡 -->
+              <circle cx="98" cy="80" r="10.2" fill="rgba(255,255,255,0.22)" stroke="#E5B642" stroke-width="2.4"/>
+              <path d="M92 75 L96 72" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.8"/>
+              <path d="M108 83 Q116 96 105 107" fill="none" stroke="#E5B642" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      if (petId === 'pudding_shiba') {
+        switch (outfitId) {
+          case 'shiba_bandana':
+            return `
+              <!-- 珊瑚紅熱血三角領巾 -->
+              <path d="M35 102 Q80 111 125 102 L123 112 L80 130 L37 112 Z" fill="#FF7366" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M40 108 L80 124 L120 108" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.9"/>
+              <!-- 小白骨頭圖案 -->
+              <g transform="translate(80,113.5)">
+                <rect x="-5.5" y="-2" width="11" height="4" rx="2" fill="#FFFFFF"/>
+                <circle cx="-6" cy="-2" r="2.2" fill="#FFFFFF"/>
+                <circle cx="-6" cy="2" r="2.2" fill="#FFFFFF"/>
+                <circle cx="6" cy="-2" r="2.2" fill="#FFFFFF"/>
+                <circle cx="6" cy="2" r="2.2" fill="#FFFFFF"/>
+              </g>
+              <path d="M116 105 L129 102 L127 112 Z" fill="#FF8C80" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+            `;
+          case 'shiba_jersey':
+            return `
+              <!-- 活力天藍 01 號球衣 -->
+              <path d="M40 103 Q80 110 120 103 L125 134 Q80 140 35 134 Z" fill="#4CA8E8" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M48 104 L43 134 M112 104 L117 134" stroke="#FFFFFF" stroke-width="4" opacity="0.88"/>
+              <path d="M58 104 Q80 115 102 104" fill="none" stroke="#FF7366" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M36 129 Q80 135 124 129" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
+              <text x="80" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#FFD666" stroke="#5B4636" stroke-width="1.1" font-family="Fredoka, sans-serif">01</text>
+            `;
+          case 'shiba_hoodie':
+            return `
+              <!-- 焦糖布丁連帽帽 T -->
+              <path d="M36 103 Q80 110 124 103 L128 135 Q80 141 32 135 Z" fill="#FFE082" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- 融化焦糖淋面領口 -->
+              <path d="M40 103 Q80 111 120 103 Q115 112 106 109 Q98 117 89 109 Q80 118 71 109 Q62 117 54 109 Q45 112 40 103 Z" fill="#A66A36" stroke="#5B4636" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M70 112 L68 122 M90 112 L92 122" stroke="#7E4C21" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="68" cy="123" r="2.2" fill="#FFF8EE" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="92" cy="123" r="2.2" fill="#FFF8EE" stroke="#5B4636" stroke-width="1.2"/>
+              <path d="M58 122 H102 L106 132 H54 Z" fill="#F6C85A" stroke="#5B4636" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M38 105 C23 110 21 122 30 130 L40 124 C36 119 38 114 44 112 Z" fill="#FFE082" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="34" cy="127" r="4.5" fill="#F4BC68" stroke="#5B4636" stroke-width="2.1"/>
+              <path d="M122 105 C137 110 139 122 130 130 L120 124 C124 119 122 114 116 112 Z" fill="#FFE082" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="126" cy="127" r="4.5" fill="#F4BC68" stroke="#5B4636" stroke-width="2.1"/>
+            `;
+          case 'shiba_captain':
+            return `
+              <!-- 紅白金啦啦隊長外套 -->
+              <path d="M36 103 Q80 110 124 103 L128 135 Q80 141 32 135 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M36 103 Q52 107 65 106 L69 136 Q50 138 32 135 Z" fill="#D94857" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M124 103 Q108 107 95 106 L91 136 Q110 138 128 135 Z" fill="#D94857" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M80 111 L82.8 117 L89.5 117.7 L84.5 122.2 L86 128.8 L80 125.4 L74 128.8 L75.5 122.2 L70.5 117.7 L77.2 117 Z" fill="#FFD666" stroke="#5B4636" stroke-width="1.4" stroke-linejoin="round"/>
+              <!-- 金色肩章 -->
+              <rect x="34" y="100" width="16" height="6" rx="3" fill="#FFD666" stroke="#5B4636" stroke-width="1.8"/>
+              <rect x="110" y="100" width="16" height="6" rx="3" fill="#FFD666" stroke="#5B4636" stroke-width="1.8"/>
+              <!-- 雙側閃亮應援彩球 -->
+              <g transform="translate(26,124)">
+                <circle r="10.5" fill="#FFD666" stroke="#5B4636" stroke-width="2"/>
+                <path d="M-7 -4 L7 4 M-6 6 L6 -6 M0 -9 V9 M-9 0 H9" stroke="#FFF8D6" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(134,124)">
+                <circle r="10.5" fill="#FFD666" stroke="#5B4636" stroke-width="2"/>
+                <path d="M-7 -4 L7 4 M-6 6 L6 -6 M0 -9 V9 M-9 0 H9" stroke="#FFF8D6" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- 額頭熱血必勝髮帶 -->
+              <path d="M40 53 Q80 61 120 53 L118 61 Q80 68 42 61 Z" fill="#D94857" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="80" cy="60.5" r="4" fill="#FFD666" stroke="#5B4636" stroke-width="1.6"/>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      if (petId === 'honey_bear') {
+        switch (outfitId) {
+          case 'bear_bib':
+            return `
+              <!-- 蜂蜜荷葉邊小圍兜 -->
+              <path d="M48 104 Q80 112 112 104 C120 118 109 131 80 132 C51 131 40 118 48 104 Z" fill="#FFF3B8" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M51 105 Q60 114 67 109 Q73 116 80 110 Q87 116 93 109 Q100 114 109 105 Z" fill="#FFC857" stroke="#D99B26" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="80,115 86.5,118.8 86.5,126 80,129.5 73.5,126 73.5,118.8" fill="#FFD666" stroke="#C88D1D" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="77" cy="120" r="1.4" fill="#FFFFFF" opacity="0.8"/>
+              <path d="M48 104 L38 100 M112 104 L122 100" stroke="#FFC857" stroke-width="3.6" stroke-linecap="round"/>
+            `;
+          case 'bear_vest':
+            return `
+              <!-- 白襯衫領與燕麥麻花針織背心 -->
+              <path d="M36 104 Q80 111 124 104 L127 134 Q80 141 33 134 Z" fill="#F2E4CE" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <polygon points="62,104 98,104 80,119" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M62 104 L80 120 L98 104" fill="none" stroke="#6BC99A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M35 127 Q80 134 125 127" fill="none" stroke="#6BC99A" stroke-width="3.6"/>
+              <path d="M34 131.5 Q80 138 126 131.5" fill="none" stroke="#C99364" stroke-width="2.4"/>
+              <path d="M52 114 L58 122 M58 114 L52 122 M102 114 L108 122 M108 114 L102 122 M80 123 L80 129" stroke="#D5BC9B" stroke-width="1.8" stroke-linecap="round"/>
+            `;
+          case 'bear_overall':
+            return `
+              <!-- 內搭奶油白短袖 -->
+              <path d="M36 103 Q80 110 124 103 L127 125 Q80 130 33 125 Z" fill="#FFFDF5" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <!-- 霧藍牛仔吊帶褲 -->
+              <path d="M44 109 H116 L122 135 Q80 142 38 135 Z" fill="#6FA3C7" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="49" y="103" width="11" height="12" rx="3" fill="#6FA3C7" stroke="#5B4636" stroke-width="2"/>
+              <rect x="100" y="103" width="11" height="12" rx="3" fill="#6FA3C7" stroke="#5B4636" stroke-width="2"/>
+              <circle cx="54.5" cy="112" r="2.8" fill="#FFD666" stroke="#5B4636" stroke-width="1.3"/>
+              <circle cx="105.5" cy="112" r="2.8" fill="#FFD666" stroke="#5B4636" stroke-width="1.3"/>
+              <!-- 胸口蜂蜜罐口袋 -->
+              <path d="M67 118 H93 V129 Q80 133 67 129 Z" fill="#5D90B5" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="75" y="120.5" width="10" height="7" rx="2.5" fill="#FFC857" stroke="#5B4636" stroke-width="1.3"/>
+              <rect x="74" y="119" width="12" height="2.4" rx="1" fill="#A66A36"/>
+            `;
+          case 'bear_blanket':
+            return `
+              <!-- 軟綿雲朵毛絨連帽斗篷 -->
+              <path d="M29 103 Q80 112 131 103 Q139 119 131 135 Q116 144 102 137 Q89 144 80 137 Q71 144 58 137 Q44 144 29 135 Q21 119 29 103 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M36 105 Q50 118 65 110 Q80 120 95 110 Q110 118 124 105" fill="none" stroke="#F4DEC3" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- 暖橘小蝴蝶結與小熊金扣 -->
+              <path d="M80 109 L69 117 L74 121 L80 113 L86 121 L91 117 Z" fill="#FFC857" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
+              <circle cx="80" cy="112" r="5" fill="#F4BC68" stroke="#5B4636" stroke-width="1.9"/>
+              <circle cx="76.5" cy="108" r="2.1" fill="#F4BC68" stroke="#5B4636" stroke-width="1.4"/>
+              <circle cx="83.5" cy="108" r="2.1" fill="#F4BC68" stroke="#5B4636" stroke-width="1.4"/>
+              <!-- 胸前溫暖小愛心 -->
+              <path d="M80 125.5 C78 122.5 73.5 123 73.5 126.5 C73.5 129.5 80 133 80 133 C80 133 86.5 129.5 86.5 126.5 C86.5 123 82 122.5 80 125.5 Z" fill="#FF9BB4" stroke="#5B4636" stroke-width="1.5"/>
+              <circle cx="38" cy="122" r="2.2" fill="#FFD666"/>
+              <circle cx="122" cy="122" r="2.2" fill="#FFD666"/>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      if (petId === 'berry_bunny') {
+        switch (outfitId) {
+          case 'bunny_collar':
+            return `
+              <!-- 白蕾絲花瓣小領片 -->
+              <path d="M40 103 Q51 120 63 111 Q71 123 80 113 Q89 123 97 111 Q109 120 120 103 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M44 103 Q80 111 116 103" fill="none" stroke="#FF8BA7" stroke-width="3.6" stroke-linecap="round"/>
+              <!-- 草莓吊墜 -->
+              <path d="M80 111 C74 111 72 117 75 121 C77 124 80 125 80 125 C80 125 83 124 85 121 C88 117 86 111 80 111 Z" fill="#FF5E7E" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M75 111.5 L80 114 L85 111.5 L82 108.5 L80 110.5 L78 108.5 Z" fill="#6BC99A" stroke="#5B4636" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="77.5" cy="116.5" r="0.9" fill="#FFF2CC"/>
+              <circle cx="82.5" cy="116.5" r="0.9" fill="#FFF2CC"/>
+              <circle cx="80" cy="120" r="0.9" fill="#FFF2CC"/>
+            `;
+          case 'bunny_dress':
+            return `
+              <!-- 粉紅格紋蓬蓬裙 -->
+              <path d="M44 104 Q80 110 116 104 L126 135 Q80 144 34 135 Z" fill="#FFC9D8" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M56 107 L51 137 M71 108 L69 138 M89 108 L91 138 M104 107 L109 137 M42 117 H118 M37 127 H123" stroke="#FFFFFF" stroke-width="2.5" opacity="0.55"/>
+              <path d="M35 133 Q47 140 58 134 Q69 141 80 135 Q91 141 102 134 Q113 140 125 133" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- 白色泡泡袖 -->
+              <circle cx="38" cy="112" r="8.5" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.2"/>
+              <circle cx="122" cy="112" r="8.5" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.2"/>
+              <!-- 草莓紅腰帶蝴蝶結 -->
+              <path d="M41 118 Q80 124 119 118" fill="none" stroke="#FF6B93" stroke-width="4"/>
+              <g transform="translate(80,120)">
+                <path d="M0 0 C-9 -6 -11 6 0 2 Z" fill="#FF6B93" stroke="#5B4636" stroke-width="1.5"/>
+                <path d="M0 0 C9 -6 11 6 0 2 Z" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.5"/>
+                <circle cx="0" cy="1" r="2.6" fill="#FFE3EA" stroke="#5B4636" stroke-width="1.3"/>
+              </g>
+            `;
+          case 'bunny_baker':
+            return `
+              <!-- 奶白甜點師雙排扣制服 -->
+              <path d="M38 103 Q80 109 122 103 L125 134 Q80 140 35 134 Z" fill="#FFFDF8" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- 粉紅小圍裙裙擺 -->
+              <path d="M51 119 H109 L114 135 Q80 140 46 135 Z" fill="#FFB3C6" stroke="#5B4636" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M50 119 Q80 123 110 119" fill="none" stroke="#FF6B93" stroke-width="3"/>
+              <!-- 雙排扣 -->
+              <circle cx="71" cy="111.5" r="2.2" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="89" cy="111.5" r="2.2" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="71" cy="117.5" r="2.2" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.2"/>
+              <circle cx="89" cy="117.5" r="2.2" fill="#FF8BA7" stroke="#5B4636" stroke-width="1.2"/>
+              <!-- 圍裙小杯子蛋糕徽章 -->
+              <path d="M74 128 H86 L84 134 H76 Z" fill="#E9B886" stroke="#5B4636" stroke-width="1.3"/>
+              <path d="M73 128 C73 123 87 123 87 128 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.3"/>
+              <circle cx="80" cy="123.5" r="2" fill="#FF5E7E"/>
+              <!-- 頸部粉紅領結 -->
+              <path d="M80 105 L70 101 L71 108 Z M80 105 L90 101 L89 108 Z" fill="#FF6B93" stroke="#5B4636" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="80" cy="105" r="2.6" fill="#FFE3EA" stroke="#5B4636" stroke-width="1.4"/>
+            `;
+          case 'bunny_fairy':
+            return `
+              <!-- 夢幻透粉小仙子翅膀 -->
+              <path d="M38 110 C12 90 4 114 26 122 C12 132 22 145 38 128 Z" fill="rgba(255,214,230,0.88)" stroke="#D97499" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M122 110 C148 90 156 114 134 122 C148 132 138 145 122 128 Z" fill="rgba(255,214,230,0.88)" stroke="#D97499" stroke-width="2" stroke-linejoin="round"/>
+              <!-- 漸層粉莓糖霜禮服 -->
+              <path d="M40 103 Q80 110 120 103 L128 136 Q80 146 32 136 Z" fill="#FF9BB4" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- 白色糖霜蕾絲層 -->
+              <path d="M36 122 Q47 132 58 124 Q69 134 80 125 Q91 134 102 124 Q113 132 124 122 L127 134 Q80 144 33 134 Z" fill="#FFF7FA" stroke="#E07C9C" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- 珍珠項鍊領緣 -->
+              <g fill="#FFFFFF" stroke="#D9A338" stroke-width="1.1">
+                <circle cx="52" cy="105" r="2.6"/><circle cx="59" cy="107" r="2.6"/><circle cx="66" cy="108.5" r="2.6"/>
+                <circle cx="73" cy="109.5" r="2.6"/><circle cx="80" cy="110" r="3.2" fill="#FFD666"/>
+                <circle cx="87" cy="109.5" r="2.6"/><circle cx="94" cy="108.5" r="2.6"/><circle cx="101" cy="107" r="2.6"/><circle cx="108" cy="105" r="2.6"/>
+              </g>
+              <!-- 魔法閃光 -->
+              <path d="M22 92 L24 96 L28 98 L24 100 L22 104 L20 100 L16 98 L20 96 Z" fill="#FFD666"/>
+              <path d="M138 92 L139.6 95.2 L143 96.8 L139.6 98.4 L138 101.6 L136.4 98.4 L133 96.8 L136.4 95.2 Z" fill="#7BC4FA"/>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      if (petId === 'matcha_frog') {
+        switch (outfitId) {
+          case 'frog_leaf_bib':
+            return `
+              <!-- 碧綠荷葉小披肩 -->
+              <path d="M32 103 Q80 112 128 103 C133 118 112 131 80 123 C48 131 27 118 32 103 Z" fill="#5EB888" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M80 109 L80 121 M80 112 L52 117 M80 112 L108 117 M80 110 L40 108 M80 110 L120 108" stroke="#A8E8C2" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- 晨露珍珠扣 -->
+              <circle cx="80" cy="109" r="4.8" fill="#E6F8FF" stroke="#5B4636" stroke-width="1.8"/>
+              <circle cx="78.4" cy="107.4" r="1.5" fill="#FFFFFF"/>
+            `;
+          case 'frog_raincoat':
+            return `
+              <!-- 嫩黃小雨衣 -->
+              <path d="M30 103 Q80 110 130 103 L135 135 Q80 143 25 135 Z" fill="#FFE066" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M37 107 L32 130" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.5"/>
+              <line x1="80" y1="109" x2="80" y2="138" stroke="#D9A338" stroke-width="2.2"/>
+              <path d="M52 104 L76 111 L65 117 L48 108 Z" fill="#FFF0A8" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M108 104 L84 111 L95 117 L112 108 Z" fill="#FFF0A8" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="80" cy="116" r="2.7" fill="#7BC4FA" stroke="#5B4636" stroke-width="1.4"/>
+              <circle cx="80" cy="124" r="2.7" fill="#7BC4FA" stroke="#5B4636" stroke-width="1.4"/>
+              <circle cx="80" cy="132" r="2.7" fill="#7BC4FA" stroke="#5B4636" stroke-width="1.4"/>
+              <!-- 小水滴貼章 -->
+              <path d="M105 118 C105 118 110 124 110 127 C110 130 107.8 132 105 132 C102.2 132 100 130 100 127 C100 124 105 118 105 118 Z" fill="#7BC4FA" stroke="#5B4636" stroke-width="1.5"/>
+              <path d="M32 105 C19 110 17 122 25 130 L34 124 C30 119 32 114 37 112 Z" fill="#FFE066" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M128 105 C141 110 143 122 135 130 L126 124 C130 119 128 114 123 112 Z" fill="#FFE066" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
+            `;
+          case 'frog_haori':
+            return `
+              <!-- 內層米白和服交領 -->
+              <path d="M56 103 H104 L106 136 Q80 141 54 136 Z" fill="#F6F9EE" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M62 104 L88 134 M98 104 L76 125" stroke="#B6C9A9" stroke-width="2.6"/>
+              <!-- 深抹茶羽織外套 -->
+              <path d="M30 103 Q49 107 64 104 L67 137 Q47 139 25 135 Z" fill="#3B7A57" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M130 103 Q111 107 96 104 L93 137 Q113 139 135 135 Z" fill="#3B7A57" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M64 104 L67 137 M96 104 L93 137" stroke="#F4CB6A" stroke-width="2.5"/>
+              <!-- 雲紋下擺 -->
+              <path d="M34 128 Q42 122 49 128 Q54 125 58 130 M103 130 Q108 124 115 128 Q121 122 126 128" fill="none" stroke="#B7E4C7" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- 金色羽織紐結 -->
+              <path d="M66 114 Q80 119 94 114" fill="none" stroke="#F4CB6A" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="80" cy="116.5" r="3.6" fill="#F4CB6A" stroke="#5B4636" stroke-width="1.4"/>
+            `;
+          case 'frog_wizard':
+            return `
+              <!-- 藏青星月智者長袍 -->
+              <path d="M29 103 Q80 110 131 103 L136 136 Q80 144 24 136 Z" fill="#344470" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- 金色織邊與中帶 -->
+              <path d="M33 104 Q80 112 127 104" fill="none" stroke="#F5C85B" stroke-width="3.6"/>
+              <path d="M26 131 Q80 139 134 131" fill="none" stroke="#F5C85B" stroke-width="3"/>
+              <path d="M74 109 H86 L89 136 H71 Z" fill="#F5C85B" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
+              <!-- 金色新月與星星印花 -->
+              <path d="M51 116 C45 117 44 125 50 127 C46 126 45 120 51 116 Z" fill="#FFE082"/>
+              <circle cx="49" cy="121.5" r="4.5" fill="#FFE082"/>
+              <circle cx="51" cy="120.5" r="3.8" fill="#344470"/>
+              <path d="M109 116 L110.6 119.5 L114.5 120 L111.6 122.6 L112.4 126.4 L109 124.5 L105.6 126.4 L106.4 122.6 L103.5 120 L107.4 119.5 Z" fill="#FFE082"/>
+              <circle cx="62" cy="126" r="1.8" fill="#FFFFFF" opacity="0.8"/>
+              <circle cx="99" cy="127" r="1.6" fill="#FFFFFF" opacity="0.8"/>
+              <!-- 浮空金光小抹茶杯 -->
+              <g transform="translate(139, 76)">
+                <circle cx="0" cy="0" r="10.5" fill="#FFF3B0" opacity="0.5"/>
+                <path d="M-6 -2 H6 V4 Q0 9 -6 4 Z" fill="#8CD9B0" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+                <ellipse cx="0" cy="-2" rx="6" ry="1.9" fill="#4E9E72" stroke="#5B4636" stroke-width="1.3"/>
+                <path d="M-2 -6 Q-3 -9 -1 -11 M2 -6 Q3 -9 1 -11" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      return '';
     }
 
     function renderAccessorySVG(accId, petId) {
@@ -2498,7 +3140,7 @@
     }
 
     function renderPetSVG(petId, opts = {}) {
-      const { acc = null, state: moodState = 'normal', className = 'w-full h-full' } = opts;
+      const { acc = null, outfit = null, state: moodState = 'normal', className = 'w-full h-full' } = opts;
       const cheeks = `
         <ellipse cx="47" cy="91" rx="8" ry="5" fill="#FFB3C6" opacity="0.72"/>
         <ellipse cx="113" cy="91" rx="8" ry="5" fill="#FFB3C6" opacity="0.72"/>`;
@@ -2524,6 +3166,7 @@
           <ellipse cx="58" cy="140" rx="10" ry="7" fill="#FFF6E9" stroke="#5B4636" stroke-width="2.8"/>
           <ellipse cx="102" cy="140" rx="10" ry="7" fill="#FFF6E9" stroke="#5B4636" stroke-width="2.8"/>
           ${cheeks}
+          ${renderPetOutfitSVG(petId, outfit)}
           ${renderEyesMouthSVG(moodState, petId)}
           ${renderAccessorySVG(acc, petId)}
         `;
@@ -2544,6 +3187,7 @@
           <ellipse cx="58" cy="140" rx="10" ry="7" fill="#FFF7E8" stroke="#5B4636" stroke-width="2.8"/>
           <ellipse cx="102" cy="140" rx="10" ry="7" fill="#FFF7E8" stroke="#5B4636" stroke-width="2.8"/>
           ${cheeks}
+          ${renderPetOutfitSVG(petId, outfit)}
           ${renderEyesMouthSVG(moodState, petId)}
           ${renderAccessorySVG(acc, petId)}
         `;
@@ -2565,6 +3209,7 @@
           <ellipse cx="102" cy="140" rx="10.5" ry="7" fill="#C99364" stroke="#5B4636" stroke-width="2.8"/>
           <ellipse cx="102" cy="140.5" rx="5" ry="3.2" fill="#FCE7CE"/>
           ${cheeks}
+          ${renderPetOutfitSVG(petId, outfit)}
           ${renderEyesMouthSVG(moodState, petId)}
           ${renderAccessorySVG(acc, petId)}
         `;
@@ -2583,49 +3228,29 @@
           <ellipse cx="58" cy="140" rx="11" ry="7" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.8"/>
           <ellipse cx="102" cy="140" rx="11" ry="7" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.8"/>
           ${cheeks}
+          ${renderPetOutfitSVG(petId, outfit)}
           ${renderEyesMouthSVG(moodState, petId)}
           ${renderAccessorySVG(acc, petId)}
         `;
       } else if (petId === 'ceo_dino') {
         bodySVG = `
-          <!-- 尾巴與尾背橘色背棘（會輕輕擺動） -->
           <g class="pet-tail">
             <path d="M127 109 L136 101 L136 112 Z" fill="#F29F7E" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M137 104 L145 97 L144 109 Z" fill="#F29F7E" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M108 112 Q130 110 148 100 Q145 129 110 139 Z" fill="#A5D3A2" stroke="#5B4636" stroke-width="3.2" stroke-linejoin="round"/>
           </g>
-          <!-- 背部與頭頂橘色棘刺 -->
           <path d="M119 60 L132 67 L120 75 Z" fill="#F29F7E" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
           <path d="M121 78 L135 86 L122 95 Z" fill="#F29F7E" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
           <path d="M120 96 L133 105 L119 113 Z" fill="#F29F7E" stroke="#5B4636" stroke-width="2.3" stroke-linejoin="round"/>
           <path d="M72 41 L79 25 L86 41 Z" fill="#F29F7E" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- 左側奶油黃小角 -->
           <path d="M47 48 L40 32 L58 41 Z" fill="#F7D58B" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
-          <!-- 小恐龍圓滾滾身體 -->
           <path d="M35 94 C35 50 53 38 80 38 C107 38 124 50 124 94 C126 127 111 142 80 142 C49 142 33 127 35 94 Z" fill="#A5D3A2" stroke="#5B4636" stroke-width="3.2"/>
-          <!-- 頭頂歪斜裂紋小蛋殼 -->
           <path d="M90 42 C92 22 114 20 124 38 L122 49 L115 43 L110 50 L103 42 L97 48 L90 42 Z" fill="#FFF8EE" stroke="#5B4636" stroke-width="2.8" stroke-linejoin="round"/>
           <circle cx="104" cy="33" r="3.2" fill="#F29F7E" opacity="0.88"/>
           <circle cx="116" cy="36" r="2.8" fill="#BCE0C2" opacity="0.9"/>
           <circle cx="98" cy="39" r="2.2" fill="#E3EDF2"/>
-          <!-- 條紋圓肚肚 -->
-          <ellipse cx="80" cy="128" rx="25" ry="12.5" fill="#FFF5DA"/>
-          <path d="M59 130 Q80 134 101 130 M64 136 Q80 139 96 136" fill="none" stroke="#E7D4AB" stroke-width="2" stroke-linecap="round"/>
-          <!-- 霸總西裝背心、白襯衫與紅領帶 -->
-          <path d="M62 103 L98 103 L90 125 L70 125 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2.2" stroke-linejoin="round"/>
-          <polygon points="75.5,105 84.5,105 82.5,110 77.5,110" fill="#D84B5A" stroke="#5B4636" stroke-width="1.5" stroke-linejoin="round"/>
-          <polygon points="77.5,110 82.5,110 84.5,122 80,127 75.5,122" fill="#E35665" stroke="#5B4636" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M46 105 C53 102 64 102 68 104 L76 128 C64 132 49 130 43 122 C43 114 44 108 46 105 Z" fill="#454F61" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M114 105 C107 102 96 102 92 104 L84 128 C96 132 111 130 117 122 C117 114 116 108 114 105 Z" fill="#454F61" stroke="#5B4636" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M62 103 L73 103 L75 111 L65 108 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
-          <path d="M98 103 L87 103 L85 111 L95 108 Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="1.7" stroke-linejoin="round"/>
-          <!-- 雙手抱胸與金閃閃小手錶 -->
-          <path d="M45 112 Q70 107 98 116 C102 120 99 126 93 126 Q66 120 45 123 C39 122 40 114 45 112 Z" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M115 112 Q90 107 62 116 C58 120 61 126 67 126 Q94 120 115 123 C121 122 120 114 115 112 Z" fill="#B2DDB0" stroke="#5B4636" stroke-width="2.6" stroke-linejoin="round"/>
-          <rect x="85" y="112" width="5.5" height="12.5" rx="2" fill="#E3B34C" stroke="#5B4636" stroke-width="1.5"/>
-          <circle cx="87.8" cy="118.2" r="5" fill="#FFFDF5" stroke="#D49B2A" stroke-width="2"/>
-          <path d="M87.8 118.2 L87.8 115.6 M87.8 118.2 L90 119.2" stroke="#5B4636" stroke-width="1.2" stroke-linecap="round"/>
-          <!-- 小恐龍腳丫與白指甲 -->
+          <ellipse cx="80" cy="120" rx="25.5" ry="20" fill="#FFF5DA"/>
+          <path d="M59 110 Q80 114 101 110 M56 118 Q80 122 104 118 M58 126 Q80 130 102 126 M63 133 Q80 136 97 133" fill="none" stroke="#E7D4AB" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="60" cy="140" rx="11" ry="7.2" fill="#A5D3A2" stroke="#5B4636" stroke-width="2.8"/>
           <circle cx="54" cy="142.5" r="1.7" fill="#FFF8EE"/>
           <circle cx="60" cy="143.5" r="1.8" fill="#FFF8EE"/>
@@ -2634,13 +3259,7 @@
           <circle cx="94" cy="142.5" r="1.7" fill="#FFF8EE"/>
           <circle cx="100" cy="143.5" r="1.8" fill="#FFF8EE"/>
           <circle cx="106" cy="142.5" r="1.7" fill="#FFF8EE"/>
-          <!-- 額頭金邊墨鏡 -->
-          <path d="M48 53 L37 59" stroke="#C58F2B" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M112 53 L123 59" stroke="#C58F2B" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M48 50 Q62 47 75 51 L73 61 Q61 65 50 60 Z" fill="#464E59" stroke="#D9A338" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M85 51 Q98 47 112 50 L110 60 Q99 65 87 61 Z" fill="#464E59" stroke="#D9A338" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M75 53 Q80 51 85 53" fill="none" stroke="#D9A338" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M54 53 L60 58 M91 53 L97 58" stroke="#FFFFFF" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+          ${renderPetOutfitSVG(petId, outfit)}
           ${cheeks}
           ${renderEyesMouthSVG(moodState, petId)}
           ${renderAccessorySVG(acc, petId)}
@@ -2656,6 +3275,7 @@
           <ellipse cx="54" cy="140" rx="12" ry="7" fill="#6BC99A" stroke="#5B4636" stroke-width="2.8"/>
           <ellipse cx="106" cy="140" rx="12" ry="7" fill="#6BC99A" stroke="#5B4636" stroke-width="2.8"/>
           ${cheeks}
+          ${renderPetOutfitSVG(petId, outfit)}
           ${renderEyesMouthSVG(moodState, petId)}
           ${renderAccessorySVG(acc, petId)}
         `;
@@ -2790,7 +3410,6 @@
         }).join('');
       }
 
-      // 桌機側欄今日小任務
       const quests = getDailyQuests(getLocalDateStr());
       const doneCnt = quests.filter(q => q.done).length;
       const dr = ensureDailyReward(getLocalDateStr());
@@ -2836,7 +3455,7 @@
     }
 
     /*************************************************************************
-     * 分頁 1：首頁小屋（神秘蛋破殼模式 / 已孵化萌寵互動模式）
+     * 分頁 1：首頁小屋（全角色皆支援衣櫃快速入口與穿搭顯示）
      *************************************************************************/
     function renderHomeView() {
       const today = getLocalDateStr();
@@ -2871,10 +3490,10 @@
       const questDone = quests.filter(q => q.done).length;
       const dr = ensureDailyReward(today);
       const tagsVisible = showMoodTags || (todayMoodObj.tags && todayMoodObj.tags.length > 0);
+      const curOutfit = pet ? getOutfitInfo(getPetEquippedOutfit(pet.id)) : null;
 
       return `
         <div class="space-y-4 tab-fade-in">
-          <!-- 上排：雙欄（萌寵/神秘蛋小屋 + 快速心情日記） -->
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
 
             <!-- 萌寵/神秘蛋互動小屋 -->
@@ -2888,11 +3507,10 @@
                     </span>
                   </div>
                   <button onclick="switchTab('pets')" class="cute-btn text-xs font-bold text-cocoa-soft hover:text-cocoa px-2.5 py-1 rounded-full bg-cream shrink-0">
-                    查看盲盒機率 ›
+                    查看盲盒與衣櫃 ›
                   </button>
                 </div>
 
-                <!-- 神秘蛋小屋場景 -->
                 <div class="pet-room rounded-3xl h-60 sm:h-64 flex flex-col items-center justify-end pb-2.5 px-4">
                   ${renderRoomDecorSVGs()}
 
@@ -2907,7 +3525,6 @@
                   </div>
                 </div>
 
-                <!-- 破殼集氣進度條 + 抽盲盒按鈕 -->
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
                   <div class="flex-1 bg-cream rounded-2xl px-3.5 py-2">
                     <div class="flex justify-between text-[11px] font-bold mb-1">
@@ -2939,9 +3556,12 @@
                     <button onclick="openPetProfileModal('${pet.id}')" class="cute-btn text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 border" style="background:${pet.trait.bg}; border-color:${pet.trait.color}66; color:#5B4636;" title="查看性格檔案與小劇場">
                       ${pet.trait.icon} ${esc(pet.trait.short)}
                     </button>
+                    <button onclick="openWardrobeModal('${pet.id}')" class="cute-btn text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 border border-borderwarm bg-cream hover:bg-honey-light/60" title="開啟${esc(pet.name)}的衣櫃">
+                      ${curOutfit ? `${curOutfit.icon} ${esc(curOutfit.name)}` : (pet.id === 'ceo_dino' ? '👕 未穿衫' : '👕 換衫')}
+                    </button>
                   </div>
                   <button onclick="switchTab('pets')" class="cute-btn text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${canPullEgg ? 'bg-peach text-white soft-pulse' : 'text-cocoa-soft bg-cream hover:text-cocoa'}">
-                    ${canPullEgg ? '🥚 可抽盲盒！' : '盲盒 / 商店 ›'}
+                    ${canPullEgg ? '🥚 可抽盲盒！' : '盲盒 / 衣櫃 ›'}
                   </button>
                 </div>
 
@@ -2956,24 +3576,25 @@
                   <div class="flex items-end justify-center gap-2 z-10 w-full">
                     ${buddies[0] ? `
                       <div onclick="petBuddy('${buddies[0]}', event)" class="w-16 h-16 sm:w-20 sm:h-20 cursor-pointer pet-buddy-idle hover:scale-105 transition" title="點點小夥伴打招呼">
-                        ${renderPetSVG(buddies[0], { state: 'normal' })}
+                        ${renderPetSVG(buddies[0], { outfit: getPetEquippedOutfit(buddies[0]), state: 'normal' })}
                       </div>` : ''}
 
                     <button onclick="petMainPet(event)" id="main-pet-btn" class="relative w-32 h-32 sm:w-36 sm:h-36 cursor-pointer focus:outline-none ${petTempAnim || 'pet-idle'} transition-transform hover:scale-105" aria-label="摸摸小可愛">
                       ${renderPetSVG(pet.id, {
                         acc: state.pets.equippedAcc,
+                        outfit: getPetEquippedOutfit(pet.id),
                         state: petTempAnim === 'pet-jump' ? 'happy' : petTempAnim === 'pet-nom' ? 'eating' : 'normal'
                       })}
                     </button>
 
                     ${buddies[1] ? `
                       <div onclick="petBuddy('${buddies[1]}', event)" class="w-16 h-16 sm:w-20 sm:h-20 cursor-pointer pet-buddy-idle hover:scale-105 transition" style="animation-delay:0.8s" title="點點小夥伴打招呼">
-                        ${renderPetSVG(buddies[1], { state: 'normal' })}
+                        ${renderPetSVG(buddies[1], { outfit: getPetEquippedOutfit(buddies[1]), state: 'normal' })}
                       </div>` : ''}
                   </div>
                 </div>
 
-                <!-- 狀態條 + 互動按鈕 -->
+                <!-- 狀態條 + 互動按鈕（全部角色都配備「👕 衣櫃」快捷鍵！） -->
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
                   <div class="flex-1 grid grid-cols-3 gap-2 text-[10px] font-bold">
                     <div class="bg-cream rounded-xl px-2.5 py-1.5">
@@ -2990,11 +3611,14 @@
                     </div>
                   </div>
                   <div class="flex gap-2 shrink-0">
-                    <button onclick="petMainPet(event)" class="cute-btn btn-peach flex-1 sm:flex-none py-2 px-4 rounded-2xl text-xs font-bold">
+                    <button onclick="petMainPet(event)" class="cute-btn btn-peach flex-1 sm:flex-none py-2 px-3 rounded-2xl text-xs font-bold">
                       🤍 摸摸
                     </button>
-                    <button onclick="openFeedModal()" class="cute-btn btn-honey flex-1 sm:flex-none py-2 px-4 rounded-2xl text-xs font-bold">
+                    <button onclick="openFeedModal()" class="cute-btn btn-honey flex-1 sm:flex-none py-2 px-3 rounded-2xl text-xs font-bold">
                       🍡 餵食 (${totalSnacks})
+                    </button>
+                    <button onclick="openWardrobeModal('${pet.id}')" class="cute-btn btn-cream flex-1 sm:flex-none py-2 px-3 rounded-2xl text-xs font-bold ${pet.id === 'ceo_dino' && !curOutfit ? 'border-peach/70 text-peach' : ''}">
+                      👕 衣櫃
                     </button>
                   </div>
                 </div>
@@ -3067,7 +3691,6 @@
             </button>
           </div>
 
-          <!-- 手機版小任務進度條 -->
           ${questDone < quests.length || !dr.questClaimed ? `
             <section class="lg:hidden cozy-card-soft px-4 py-3 flex items-center justify-between gap-3">
               <div class="min-w-0">
@@ -3081,7 +3704,6 @@
               ` : `<span class="text-[11px] text-cocoa-soft shrink-0">全滿領 +50 幣</span>`}
             </section>` : ''}
 
-          <!-- 下排雙欄：今日打卡 & 時間表 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <section class="cozy-card p-4 sm:p-5">
               <div class="flex items-center justify-between mb-3">
@@ -3163,8 +3785,16 @@
     }
 
     /*************************************************************************
-     * 分頁 2：盲盒抽蛋機、圖鑑與萌寵福利社
+     * 分頁 2：盲盒抽蛋機、圖鑑、全角色專屬衣櫃與萌寵福利社
      *************************************************************************/
+    function selectWardrobePet(petId) {
+      if (!PET_CATALOG.some(p => p.id === petId)) return;
+      selectedWardrobePetId = petId;
+      playSound('pop');
+      if (wardrobeModalOpen) openWardrobeModal(petId);
+      else renderAll();
+    }
+
     function renderPetsView() {
       const nextCost = getNextPullCost();
       const canPull = state.coins >= nextCost;
@@ -3178,6 +3808,15 @@
       const totalWeight = getTotalPullWeight();
       const pctByRarity = r => Math.round((PET_CATALOG.filter(p => p.rarity === r).reduce((s, p) => s + (p.weight || 10), 0) / totalWeight) * 100);
       const history = Array.isArray(state.pets.pullHistory) ? state.pets.pullHistory : [];
+
+      const ownedOutfits = state.pets.ownedOutfits || [];
+      const wardPetId = getSelectedWardrobePetId();
+      const wardPet = PET_CATALOG.find(p => p.id === wardPetId) || PET_CATALOG[0];
+      const wardPetOwned = unlockedList.includes(wardPet.id);
+      const wardPetOutfits = getOutfitsForPet(wardPet.id);
+      const wardEquippedId = getPetEquippedOutfit(wardPet.id);
+      const wardEquippedObj = getOutfitInfo(wardEquippedId);
+      const totalOutfitsOwned = OUTFIT_CATALOG.filter(o => ownedOutfits.includes(o.id)).length;
 
       return `
         <div class="space-y-4 tab-fade-in">
@@ -3205,14 +3844,12 @@
                     : `🎉 恭喜全圖鑑制霸！繼續抽蛋可幫小夥伴升星 ⭐，並獲得 <strong>+${EGG_DUP_REFUND} 金幣</strong>與點心回饋。`}
                 </p>
 
-                <!-- 機率標籤 -->
                 <div class="flex flex-wrap justify-center md:justify-start gap-1.5 text-[11px] font-bold">
                   <span class="px-2.5 py-0.5 rounded-full border ${RARITY_META.R.badge}">R 經典 ${pctByRarity('R')}%</span>
                   <span class="px-2.5 py-0.5 rounded-full border ${RARITY_META.SR.badge}">SR 稀有 ${pctByRarity('SR')}%</span>
                   <span class="px-2.5 py-0.5 rounded-full border ${RARITY_META.SSR.badge}">SSR 隱藏 ${pctByRarity('SSR')}%</span>
                 </div>
 
-                <!-- 進度條與按鈕 -->
                 <div class="space-y-2 pt-1">
                   <div class="flex items-center justify-between text-xs font-bold">
                     <span>🪙 目前金幣</span>
@@ -3238,7 +3875,7 @@
           <section class="cozy-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base">📖 萌寵收藏圖鑑（${unlockedList.length}/${PET_CATALOG.length}）</h3>
-              <span class="text-[11px] font-bold text-cocoa-soft">點擊角色看性格檔案 / 神秘線索</span>
+              <span class="text-[11px] font-bold text-cocoa-soft">點擊角色看檔案／換裝</span>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -3249,6 +3886,7 @@
                 const stars = state.pets.stars?.[pet.id] || 0;
                 const ps = owned ? getPetStats(pet.id) : null;
                 const ratePct = getDropRatePercent(pet);
+                const eqInfo = owned ? getOutfitInfo(getPetEquippedOutfit(pet.id)) : null;
 
                 if (!owned) {
                   return `
@@ -3273,15 +3911,24 @@
                       <span class="text-cocoa-soft">Lv.${ps.level}${stars > 0 ? ` ⭐${stars}` : ''}</span>
                     </div>
                     <button type="button" onclick="openPetProfileModal('${pet.id}')" class="cute-btn w-20 h-20 ${isActive ? 'pet-idle' : 'hover:scale-105'}" title="查看性格檔案">
-                      ${renderPetSVG(pet.id, { acc: isActive ? state.pets.equippedAcc : null, state: isActive ? 'happy' : 'normal' })}
+                      ${renderPetSVG(pet.id, {
+                        acc: isActive ? state.pets.equippedAcc : null,
+                        outfit: getPetEquippedOutfit(pet.id),
+                        state: isActive ? 'happy' : 'normal'
+                      })}
                     </button>
                     <div class="space-y-0.5 w-full">
-                      <div class="text-xs font-bold text-cocoa truncate">${esc(pet.name)}</div>
+                      <div class="text-xs font-bold text-cocoa truncate">${esc(pet.name)}${eqInfo ? ` ${eqInfo.icon}` : ''}</div>
                       <div class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:${pet.trait.bg}; color:#5B4636;">${pet.trait.icon} ${esc(pet.trait.short)}</div>
                     </div>
-                    <button type="button" onclick="${isActive ? `openPetProfileModal('${pet.id}')` : `setActivePet('${pet.id}')`}" class="cute-btn w-full py-1.5 rounded-xl text-[11px] font-bold ${isActive ? 'btn-peach' : 'btn-cream'}">
-                      ${isActive ? '💗 陪伴中' : '換牠陪伴'}
-                    </button>
+                    <div class="flex gap-1 w-full">
+                      <button type="button" onclick="${isActive ? `openPetProfileModal('${pet.id}')` : `setActivePet('${pet.id}')`}" class="cute-btn flex-1 py-1.5 rounded-xl text-[11px] font-bold ${isActive ? 'btn-peach' : 'btn-cream'}">
+                        ${isActive ? '陪伴中' : '換牠陪'}
+                      </button>
+                      <button type="button" onclick="openWardrobeModal('${pet.id}')" class="cute-btn btn-cream px-2 py-1.5 rounded-xl text-[11px] font-bold" title="開啟${esc(pet.name)}衣櫃">
+                        👕
+                      </button>
+                    </div>
                   </div>`;
               }).join('')}
             </div>
@@ -3299,9 +3946,73 @@
               </div>` : ''}
           </section>
 
+          <!-- 👕 全角色專屬衣櫃（6 隻角色 × 4 套造型 = 24 套！） -->
+          <section id="all-pet-wardrobe" class="cozy-card p-4 sm:p-5 space-y-3.5 bg-gradient-to-br from-[#FFF9F2] via-white to-[#F2FBF5]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-base">👕 萌寵專屬衣櫃（總收集 ${totalOutfitsOwned}/${OUTFIT_CATALOG.length}）</h3>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-borderwarm bg-white">
+                  ${wardEquippedObj ? `${esc(wardPet.name)}穿搭中：${wardEquippedObj.icon} ${esc(wardEquippedObj.name)}` : `${esc(wardPet.name)}：${wardPet.id === 'ceo_dino' ? '光溜溜（未穿衫）' : '原味未穿衫'}`}
+                </span>
+              </div>
+              ${wardEquippedObj && wardPetOwned ? `
+                <button type="button" onclick="toggleEquipOutfit('${wardEquippedObj.id}')" class="cute-btn btn-cream text-[11px] font-bold px-2.5 py-1 rounded-full">
+                  脫掉衣服
+                </button>` : !wardPetOwned ? `<span class="text-[11px] font-bold text-cocoa-soft">孵出${esc(wardPet.name)}後即可試穿換裝</span>` : ''}
+            </div>
+
+            <!-- 6 隻角色切換標籤列 -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+              ${PET_CATALOG.map(p => {
+                const isSel = p.id === wardPet.id;
+                const pOwned = unlockedList.includes(p.id);
+                const cnt = getOwnedOutfitCountForPet(p.id);
+                const shortName = p.name.length > 4 ? p.name.replace('小恐龍 ', '') : p.name;
+                return `
+                  <button type="button" onclick="selectWardrobePet('${p.id}')" class="cute-btn px-2 py-2 rounded-2xl border-2 flex flex-col items-center gap-0.5 text-center transition ${
+                    isSel ? 'border-peach bg-peach-light/45 shadow-sm' : 'border-borderwarm/70 bg-white/85 hover:bg-cream'
+                  } ${!pOwned ? 'opacity-75' : ''}">
+                    <span class="text-base leading-none">${pOwned ? p.trait.icon : '🔒'}</span>
+                    <span class="text-[11px] font-bold text-cocoa truncate w-full">${esc(shortName)}</span>
+                    <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full ${cnt === 4 ? 'bg-matcha-light text-[#2D8A5E]' : 'bg-cream text-cocoa-soft'}">${cnt}/4</span>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            <!-- 所選角色的 4 套服裝 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${wardPetOutfits.map(outfit => {
+                const owned = ownedOutfits.includes(outfit.id);
+                const equipped = wardEquippedId === outfit.id;
+                return `
+                  <div class="cozy-card-soft p-3 flex flex-col items-center text-center gap-2 border-2 transition ${equipped ? 'border-matcha bg-matcha-light/25' : 'border-borderwarm bg-white'}">
+                    <div class="flex items-center justify-between w-full text-[10px] font-bold">
+                      <span class="text-sm">${outfit.icon}</span>
+                      ${owned ? `<span class="px-1.5 py-0.5 rounded-full ${equipped ? 'bg-matcha text-white' : 'bg-cream text-cocoa-soft'}">${equipped ? '穿著中' : '已擁有'}</span>` : `<span class="text-cocoa-soft">🪙${outfit.price}</span>`}
+                    </div>
+                    <div class="relative w-20 h-20 flex items-center justify-center">
+                      ${wardPetOwned
+                        ? renderPetSVG(wardPet.id, { outfit: outfit.id, state: equipped ? 'happy' : 'normal' })
+                        : `<div class="w-14 h-14 rounded-2xl bg-cream border border-dashed border-borderwarm flex items-center justify-center text-3xl">${outfit.icon}</div>`}
+                    </div>
+                    <div class="space-y-0.5 w-full">
+                      <div class="text-xs font-bold text-cocoa truncate">${esc(outfit.name)}</div>
+                      <div class="text-[10px] text-cocoa-soft leading-snug line-clamp-2">${esc(outfit.desc)}</div>
+                    </div>
+                    ${owned ? `
+                      <button type="button" onclick="toggleEquipOutfit('${outfit.id}')" class="cute-btn w-full py-1.5 rounded-xl text-[11px] font-bold ${equipped ? 'btn-matcha' : 'btn-cream'}">
+                        ${equipped ? '脫下' : '穿上'}
+                      </button>` : `
+                      <button type="button" onclick="buyOutfit('${outfit.id}', event)" class="cute-btn w-full py-1.5 rounded-xl text-[11px] font-bold ${state.coins >= outfit.price ? 'btn-honey' : 'btn-cream opacity-75'}">
+                        🪙 ${outfit.price} 購買
+                      </button>`}
+                  </div>`;
+              }).join('')}
+            </div>
+          </section>
+
           <!-- 萌寵福利社：零食 / 飾品 / 擺設 -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- 點心舖 -->
             <section class="cozy-card p-4 space-y-3">
               <h3 class="font-bold text-base">🍡 點心舖</h3>
               <div class="space-y-2">
@@ -3330,7 +4041,6 @@
               </div>
             </section>
 
-            <!-- 可愛頭飾 -->
             <section class="cozy-card p-4 space-y-3">
               <h3 class="font-bold text-base">🎀 可愛飾品</h3>
               <div class="space-y-2">
@@ -3356,7 +4066,6 @@
               </div>
             </section>
 
-            <!-- 小屋擺設 -->
             <section class="cozy-card p-4 space-y-3">
               <h3 class="font-bold text-base">🪴 小屋擺設</h3>
               <div class="space-y-2">
@@ -3423,7 +4132,6 @@
           .filter(e => e.date === ds && e.type === 'expense')
           .reduce((a, e) => a + Number(e.amount || 0), 0);
 
-        // 組合月曆格仔內的迷你色條（重要行程優先，再依 Google 活動顏色顯示，最多 2 條）
         const cellPills = [];
         impScheds.forEach(s => {
           cellPills.push(`<span class="gcal-mini-pill" style="background:#FFF2CC; border-left:2.5px solid #E5A72F; color:#7A520A;" title="⭐ ${esc(s.title)}">⭐${esc(s.title)}</span>`);
@@ -3435,7 +4143,6 @@
         const shownPills = cellPills.slice(0, 2);
         const hiddenPillCount = Math.max(0, cellPills.length - shownPills.length);
 
-        // 跟隨活動顏色的波點列（最多 4 粒）
         const dotBadges = gcalEvs.slice(0, 4).map(ev => {
           const evColor = getGCalEventColor(ev);
           return `<span class="gcal-dot" style="background:${evColor};" title="${esc(ev.title)}"></span>`;
@@ -3511,7 +4218,6 @@
               </div>
               <div class="grid grid-cols-7 gap-[3px] sm:gap-1.5">${cells.join('')}</div>
 
-              <!-- ⭐ 本月重要行程列表 -->
               <div class="mt-4 pt-3 border-t-2 border-dashed border-borderwarm">
                 <div class="flex items-center justify-between mb-2">
                   <div class="text-xs font-bold text-cocoa">⭐ 本月重要行程（${monthImportantScheds.length}）</div>
@@ -3653,7 +4359,7 @@
     }
 
     /*************************************************************************
-     * 分頁 4：每天時間表（支援拖拉排序、延至下一日、重要標記、Google 日曆）
+     * 分頁 4：每天時間表
      *************************************************************************/
     function renderScheduleView() {
       const selDate = state.selectedDate;
@@ -3739,10 +4445,10 @@
             ${list.length === 0 ? `
               <div class="text-center py-12 space-y-3">
                 <div class="w-28 h-28 mx-auto ${activePet ? 'pet-idle' : 'egg-wobble'}">
-                  ${activePet ? renderPetSVG(activePet.id, { acc: state.pets.equippedAcc }) : renderEggSVG({ mystery: true })}
+                  ${activePet ? renderPetSVG(activePet.id, { acc: state.pets.equippedAcc, outfit: getPetEquippedOutfit(activePet.id) }) : renderEggSVG({ mystery: true })}
                 </div>
                 <p class="font-bold text-cocoa">這天還沒有安排時間表呢～</p>
-                <p class="text-xs text-cocoa-soft">排幾個小目標，完成就能賺金幣抽盲盒與養萌寵！</p>
+                <p class="text-xs text-cocoa-soft">排幾個小目標，完成就能賺金幣抽盲盒與幫小夥伴買新衫！</p>
                 <button onclick="openScheduleModal('${selDate}')" class="cute-btn btn-peach px-5 py-2.5 rounded-2xl text-sm font-bold">＋ 建立第一個行程</button>
               </div>` : `
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-cocoa-soft font-medium mb-3 px-1">
@@ -3755,16 +4461,13 @@
                   const isNowActive = selDate === today && s.start <= nowTime && (s.end ? nowTime <= s.end : false);
                   return `
                     <div class="sched-item flex items-stretch gap-1.5 sm:gap-2.5" data-sched-id="${esc(s.id)}">
-                      <!-- 左側時間欄（桌機） -->
                       <div class="hidden sm:flex flex-col items-end justify-center w-14 shrink-0 text-right pr-1">
                         <div class="text-sm font-bold tabular-nums text-cocoa leading-tight">${esc(s.start)}</div>
                         ${s.end ? `<div class="text-[10px] text-cocoa-soft tabular-nums">${esc(s.end)}</div>` : ''}
                       </div>
 
-                      <!-- 行程主卡片 -->
                       <div class="flex-1 min-w-0 rounded-2xl p-2.5 sm:p-3 border-2 transition ${isNowActive ? 'ring-2 ring-peach/50' : ''} ${s.important ? 'sched-important-ring' : ''} ${s.done ? 'opacity-65' : ''}" style="background:${s.important ? '#FFFBF0' : cat.bg}; border-color:${s.important ? '#FFC857' : cat.color + '66'}">
                         <div class="flex items-start gap-2">
-                          <!-- 拖拉排序把手 -->
                           <div class="sched-drag-handle flex items-center justify-center w-7 self-stretch -ml-1 rounded-xl text-cocoa-soft/75 hover:text-cocoa hover:bg-white/70 shrink-0 ${list.length < 2 ? 'opacity-30 pointer-events-none' : ''}" title="按住上下拖拉調整順序" aria-label="拖拉調整順序">
                             <svg viewBox="0 0 16 24" class="w-3.5 h-5" fill="currentColor" aria-hidden="true">
                               <circle cx="5" cy="5" r="1.7"/><circle cx="11" cy="5" r="1.7"/>
@@ -3773,12 +4476,10 @@
                             </svg>
                           </div>
 
-                          <!-- 勾選完成圓圈 -->
                           <button onclick="toggleScheduleDone('${s.id}', event)" class="cute-btn mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs shrink-0 ${
                             s.done ? 'bg-matcha border-matcha text-white' : 'bg-white border-cocoa/30 text-transparent'
                           }">✓</button>
 
-                          <!-- 標題與內容 -->
                           <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-1.5">
                               <span class="sm:hidden text-[11px] font-bold text-cocoa-soft tabular-nums bg-white/80 px-1.5 py-0.5 rounded-lg">${esc(s.start)}${s.end ? `–${esc(s.end)}` : ''}</span>
@@ -3788,7 +4489,6 @@
                             </div>
                             ${s.note ? `<p class="text-xs text-cocoa-soft mt-1 break-words">${esc(s.note)}</p>` : ''}
 
-                            <!-- 操作按鈕列（手機換行超好點） -->
                             <div class="flex flex-wrap items-center gap-1.5 mt-2">
                               <button onclick="toggleScheduleImportant('${s.id}', event)" class="cute-btn h-7 px-2 rounded-xl text-[11px] font-bold border transition ${
                                 s.important ? 'bg-honey-light border-honey text-[#9A680D]' : 'bg-white/80 border-borderwarm/70 text-cocoa-soft hover:bg-white'
@@ -3846,7 +4546,7 @@
           <div class="cozy-card p-4 sm:p-5 bg-gradient-to-r from-matcha-light/70 via-white to-honey-light/50 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-xl font-bold flex items-center gap-2">✅ 可愛習慣打卡簿</h2>
-              <p class="text-xs sm:text-sm text-cocoa-soft mt-0.5">今天已完成 <strong class="text-matcha">${doneToday}/${state.habits.length}</strong> 項・每蓋一個印章都能賺金幣抽盲盒唷！</p>
+              <p class="text-xs sm:text-sm text-cocoa-soft mt-0.5">今天已完成 <strong class="text-matcha">${doneToday}/${state.habits.length}</strong> 項・每蓋一個印章都能賺金幣抽盲盒與置裝唷！</p>
             </div>
             <button onclick="openHabitModal()" class="cute-btn btn-matcha px-4 py-2 rounded-2xl text-sm font-bold shrink-0">
               ＋ 新增習慣
@@ -4126,7 +4826,6 @@
       let chosen = null;
 
       if (unowned.length > 0 && ((state.pets.pityCount || 0) >= EGG_PITY_LIMIT - 1 || state.pets.unlocked.length === 0)) {
-        // 新手首抽或保底触发：必出未擁有的新小夥伴！
         chosen = rollWeightedPet(unowned);
       } else {
         chosen = rollWeightedPet(PET_CATALOG);
@@ -4143,7 +4842,6 @@
       } else {
         state.pets.pityCount = (state.pets.pityCount || 0) + 1;
         state.pets.stars[chosen.id] = (state.pets.stars[chosen.id] || 0) + 1;
-        // 重複款驚喜回饋：碎片金幣 + 最愛點心 + 親密度 & 經驗
         state.coins += EGG_DUP_REFUND;
         const fav = chosen.favSnack;
         state.pets.snacks[fav] = (state.pets.snacks[fav] || 0) + 1;
@@ -4172,18 +4870,12 @@
         return;
       }
 
-      // 扣金幣並抽出結果（待敲開 3 次蛋殼後揭曉！）
       state.coins -= cost;
       const result = executeBlindBoxRoll();
       updateHeader();
       playSound('pop');
 
-      gachaSession = {
-        result,
-        taps: 0,
-        needed: 3
-      };
-
+      gachaSession = { result, taps: 0, needed: 3 };
       renderGachaTappingModal();
     }
 
@@ -4251,6 +4943,7 @@
       const favSnack = getSnackInfo(pet.favSnack);
       const isSSR = pet.rarity === 'SSR';
       const canPullAgain = state.coins >= getNextPullCost();
+      const petEq = getPetEquippedOutfit(pet.id);
 
       playSound(isSSR ? 'gachaSSR' : 'gachaOpen');
       spawnConfetti(window.innerWidth / 2, window.innerHeight / 3, isSSR ? 42 : 28);
@@ -4260,7 +4953,10 @@
       }
 
       if (isNew) {
-        petQuoteText = `${pet.voice} 你好呀主人～以後就請多多指教囉！`;
+        selectedWardrobePetId = pet.id;
+        petQuoteText = pet.id === 'ceo_dino' && !petEq
+          ? '吼嗚！剛破殼還沒穿衫……快賺金幣去衣櫃幫本總裁置裝吼！'
+          : `${pet.voice} 你好呀主人～以後就請多多指教囉！`;
       }
 
       showModal({
@@ -4268,11 +4964,14 @@
         hideDefaultButtons: true,
         html: `
           <div class="text-center space-y-3 py-1">
-            <!-- 稀有度光環與角色彈出 -->
             <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
               <div class="absolute inset-0 rounded-full sunburst-bg opacity-95"></div>
               <div class="relative w-36 h-36 reveal-pop">
-                ${renderPetSVG(pet.id, { acc: state.pets.activeId === pet.id ? state.pets.equippedAcc : null, state: 'happy' })}
+                ${renderPetSVG(pet.id, {
+                  acc: state.pets.activeId === pet.id ? state.pets.equippedAcc : null,
+                  outfit: petEq,
+                  state: 'happy'
+                })}
               </div>
             </div>
 
@@ -4289,7 +4988,7 @@
 
             <div class="reply-card p-3 text-xs text-cocoa leading-relaxed">
               <div class="text-[10px] font-bold text-peach mb-0.5">💬 破殼第一句話</div>
-              「${esc(pet.quotes[0])}」
+              「${esc(pet.id === 'ceo_dino' && !petEq ? '吼嗚！剛破殼光溜溜的，快賺金幣去「衣櫃」幫本總裁挑一件帥氣新衫吼！' : pet.quotes[0])}」
             </div>
 
             ${isNew ? `
@@ -4308,15 +5007,13 @@
               <button type="button" onclick="closeModal(); setActivePet('${pet.id}'); switchTab('home');" class="cute-btn btn-matcha flex-1 py-2.5 rounded-2xl text-xs font-bold">
                 🏡 帶牠回小屋
               </button>
+              <button type="button" onclick="openWardrobeModal('${pet.id}')" class="cute-btn btn-cream flex-1 py-2.5 rounded-2xl text-xs font-bold">
+                👕 去衣櫃置裝
+              </button>
               ${canPullAgain ? `
-                <button type="button" onclick="closeModal(); openBlindBoxModal(event);" class="cute-btn btn-peach flex-1 py-2.5 rounded-2xl text-xs font-bold">
-                  🥚 再抽一顆 (${getNextPullCost()})
-                </button>
-              ` : `
-                <button type="button" onclick="closeModal(); renderAll();" class="cute-btn btn-cream flex-1 py-2.5 rounded-2xl text-xs font-bold">
-                  太開心啦！
-                </button>
-              `}
+                <button type="button" onclick="closeModal(); openBlindBoxModal(event);" class="cute-btn btn-peach px-3.5 py-2.5 rounded-2xl text-xs font-bold">
+                  🥚 再抽
+                </button>` : ''}
             </div>
           </div>
         `
@@ -4359,7 +5056,6 @@
       });
     }
 
-    // 輕點首頁未孵化的蛋
     function tapHomeEgg(ev) {
       const { x, y } = eventCoords(ev);
       const today = getLocalDateStr();
@@ -4374,12 +5070,7 @@
 
       if (dr.petCount < 3) {
         dr.petCount += 1;
-        awardReward({
-          coins: 3,
-          x,
-          y,
-          label: '🥚 摸蛋集氣 +3 幣'
-        });
+        awardReward({ coins: 3, x, y, label: '🥚 摸蛋集氣 +3 幣' });
       } else {
         spawnFloatingText('咕嚕～抖抖！', x, y - 10, '#FF8BA7');
       }
@@ -4396,7 +5087,7 @@
     }
 
     /*************************************************************************
-     * 互動操作：萌寵、心情、打卡、時間表、記帳
+     * 互動操作：萌寵、全角色衣櫃置裝、心情、打卡、時間表、記帳
      *************************************************************************/
     function petMainPet(ev) {
       if (isEggMode()) return tapHomeEgg(ev);
@@ -4446,12 +5137,189 @@
       const pet = getActivePetInfo();
       if (!pet) return tapHomeEgg(ev);
       const pool = [...(pet.secretChats || []), ...(pet.quotes || [])];
+      const eqInfo = getOutfitInfo(getPetEquippedOutfit(pet.id));
+      if (pet.id === 'ceo_dino' && !eqInfo) {
+        pool.unshift('哼！本總裁現在還光溜溜沒著衫……快賺金幣去「衣櫃」幫我買新衫吼！');
+      } else if (eqInfo) {
+        pool.unshift(eqInfo.equipLine);
+      }
       const nextCandidates = pool.filter(q => q !== petQuoteText);
       petQuoteText = pickRandomItem(nextCandidates.length ? nextCandidates : pool);
       const { x, y } = eventCoords(ev);
       playSound('pop');
       spawnFloatingText(pet.trait?.icon || '💬', x, y - 12, pet.trait?.color || '#FF8BA7');
       renderAll();
+    }
+
+    // 👕 全角色專屬衣櫃彈窗（可切換 6 隻角色試穿、購買、換裝或脫下）
+    function openWardrobeModal(petId = null) {
+      if (petId && PET_CATALOG.some(p => p.id === petId)) {
+        selectedWardrobePetId = petId;
+      }
+      const targetPetId = getSelectedWardrobePetId();
+      const pet = PET_CATALOG.find(p => p.id === targetPetId) || PET_CATALOG[0];
+      const unlockedList = state.pets.unlocked || [];
+      const petOwned = unlockedList.includes(pet.id);
+      const ownedOutfits = state.pets.ownedOutfits || [];
+      const petOutfits = getOutfitsForPet(pet.id);
+      const curEquippedId = getPetEquippedOutfit(pet.id);
+      const curOutfit = getOutfitInfo(curEquippedId);
+
+      wardrobeModalOpen = true;
+      gcalModalOpen = false;
+
+      showModal({
+        title: `👕 ${esc(pet.name)}的衣櫃`,
+        hideDefaultButtons: true,
+        html: `
+          <div class="space-y-3">
+            <!-- 切換其他角色衣櫃 -->
+            <div class="grid grid-cols-6 gap-1">
+              ${PET_CATALOG.map(p => {
+                const isSel = p.id === pet.id;
+                const pOwn = unlockedList.includes(p.id);
+                const cnt = getOwnedOutfitCountForPet(p.id);
+                return `
+                  <button type="button" onclick="selectWardrobePet('${p.id}')" class="cute-btn py-1.5 px-0.5 rounded-xl border text-center transition ${
+                    isSel ? 'border-peach bg-peach-light/55 shadow-sm' : 'border-borderwarm/70 bg-cream/60 hover:bg-cream'
+                  }" title="${esc(p.name)}（${cnt}/4）">
+                    <div class="text-sm leading-none">${pOwn ? p.trait.icon : '🔒'}</div>
+                    <div class="text-[9px] font-bold text-cocoa-soft mt-0.5 leading-none">${cnt}/4</div>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            <!-- 即時預覽區 -->
+            <div class="flex items-center gap-3 p-3 rounded-2xl border border-borderwarm" style="background:linear-gradient(135deg, ${pet.trait.bg} 0%, #FFF9EC 100%);">
+              <div class="w-24 h-24 shrink-0 ${petOwned ? 'pet-idle' : ''}">
+                ${petOwned
+                  ? renderPetSVG(pet.id, {
+                      acc: state.pets.activeId === pet.id ? state.pets.equippedAcc : null,
+                      outfit: curEquippedId,
+                      state: curOutfit ? 'happy' : 'normal'
+                    })
+                  : `<div class="relative w-full h-full flex items-center justify-center"><div class="w-full h-full pet-silhouette">${renderPetSVG(pet.id)}</div><span class="absolute text-2xl">🔒</span></div>`}
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-cocoa truncate">${curOutfit ? `${curOutfit.icon} ${esc(curOutfit.name)}` : (pet.id === 'ceo_dino' ? '光溜溜模式' : '未穿衫模式')}</span>
+                  <span class="text-[11px] font-bold bg-honey-light px-2 py-0.5 rounded-full shrink-0">🪙 ${state.coins}</span>
+                </div>
+                <p class="text-[11px] text-cocoa-soft leading-relaxed">
+                  ${!petOwned
+                    ? `尚未孵出${esc(pet.name)}！你仍可先預購服裝，破殼後立即穿上。`
+                    : curOutfit
+                      ? esc(curOutfit.desc)
+                      : `目前還沒穿衣服唷！快賺金幣幫${esc(pet.name)}買件可愛新衫吧。`}
+                </p>
+                ${curOutfit && petOwned ? `
+                  <button type="button" onclick="toggleEquipOutfit('${curOutfit.id}')" class="cute-btn btn-cream mt-1 px-2.5 py-1 rounded-xl text-[10px] font-bold">
+                    脫掉衣服
+                  </button>` : ''}
+              </div>
+            </div>
+
+            <!-- 該角色的 4 套服裝卡片 -->
+            <div class="grid grid-cols-2 gap-2.5">
+              ${petOutfits.map(outfit => {
+                const owned = ownedOutfits.includes(outfit.id);
+                const equipped = curEquippedId === outfit.id;
+                return `
+                  <div class="rounded-2xl p-2.5 border-2 flex flex-col items-center text-center gap-1.5 ${equipped ? 'border-matcha bg-matcha-light/30' : 'border-borderwarm bg-cream/55'}">
+                    <div class="w-16 h-16 flex items-center justify-center">
+                      ${petOwned
+                        ? renderPetSVG(pet.id, { outfit: outfit.id, state: equipped ? 'happy' : 'normal' })
+                        : `<div class="w-14 h-14 rounded-2xl bg-white border border-dashed border-borderwarm flex items-center justify-center text-3xl">${outfit.icon}</div>`}
+                    </div>
+                    <div class="text-xs font-bold text-cocoa leading-tight">${outfit.icon} ${esc(outfit.name)}</div>
+                    <div class="text-[10px] text-cocoa-soft leading-snug line-clamp-2">${esc(outfit.desc)}</div>
+                    ${owned ? `
+                      <button type="button" onclick="toggleEquipOutfit('${outfit.id}')" class="cute-btn w-full py-1.5 rounded-xl text-[11px] font-bold ${equipped ? 'btn-matcha' : 'btn-cream'}">
+                        ${equipped ? '✨ 穿著中（脫下）' : '穿上'}
+                      </button>` : `
+                      <button type="button" onclick="buyOutfit('${outfit.id}', event)" class="cute-btn w-full py-1.5 rounded-xl text-[11px] font-bold ${state.coins >= outfit.price ? 'btn-honey' : 'btn-cream opacity-75'}">
+                        🪙 ${outfit.price} 購買
+                      </button>`}
+                  </div>`;
+              }).join('')}
+            </div>
+
+            <button type="button" onclick="closeModal()" class="cute-btn btn-cream w-full py-2.5 rounded-2xl text-xs font-bold">關上衣櫃</button>
+          </div>
+        `
+      });
+    }
+
+    function buyOutfit(outfitId, ev) {
+      const outfit = getOutfitInfo(outfitId);
+      if (!outfit) return;
+      const pet = PET_CATALOG.find(p => p.id === outfit.petId);
+      if (!pet) return;
+      normalizePetsWardrobe(state.pets);
+      if (state.pets.ownedOutfits.includes(outfitId)) return;
+
+      if (state.coins < outfit.price) {
+        showToast(`金幣不足！還差 ${outfit.price - state.coins} 枚才能買「${outfit.name}」`, '🪙');
+        return;
+      }
+
+      state.coins -= outfit.price;
+      state.pets.ownedOutfits.push(outfitId);
+      const petOwned = (state.pets.unlocked || []).includes(pet.id);
+      if (petOwned) {
+        state.pets.equippedOutfits[pet.id] = outfitId;
+        if (pet.id === 'ceo_dino') state.pets.equippedOutfit = outfitId;
+        if (state.pets.activeId === pet.id) {
+          petQuoteText = outfit.buyLine;
+          petTempAnim = 'pet-jump';
+        }
+      }
+
+      saveState();
+      const { x, y } = eventCoords(ev);
+      playSound('gachaOpen');
+      spawnConfetti(x, y, 24);
+      spawnFloatingText(`+${outfit.icon} ${outfit.name}`, x, y - 14, '#5EC28E');
+      showToast(
+        petOwned ? `幫${pet.name}買了「${outfit.name}」並立即換上囉！` : `已預購「${outfit.name}」！孵出${pet.name}後即可穿上`,
+        outfit.icon
+      );
+      renderAll();
+      if (wardrobeModalOpen) openWardrobeModal(pet.id);
+      setTimeout(() => { petTempAnim = ''; }, 700);
+    }
+
+    function toggleEquipOutfit(outfitId) {
+      const outfit = getOutfitInfo(outfitId);
+      if (!outfit) return;
+      const pet = PET_CATALOG.find(p => p.id === outfit.petId);
+      if (!pet) return;
+      normalizePetsWardrobe(state.pets);
+      if (!state.pets.ownedOutfits.includes(outfitId)) return;
+
+      const cur = state.pets.equippedOutfits[pet.id];
+      if (cur === outfitId) {
+        state.pets.equippedOutfits[pet.id] = null;
+        if (pet.id === 'ceo_dino') state.pets.equippedOutfit = null;
+        if (state.pets.activeId === pet.id) {
+          petQuoteText = pet.undressLine || '已經脫下衣服囉！';
+        }
+        showToast(`已替${pet.name}脫下「${outfit.name}」`, pet.trait.icon);
+      } else {
+        state.pets.equippedOutfits[pet.id] = outfitId;
+        if (pet.id === 'ceo_dino') state.pets.equippedOutfit = outfitId;
+        if (state.pets.activeId === pet.id) {
+          petQuoteText = outfit.equipLine;
+          petTempAnim = 'pet-jump';
+        }
+        showToast(`${pet.name}換上「${outfit.name}」啦！`, outfit.icon);
+      }
+
+      saveState();
+      playSound('pop');
+      renderAll();
+      if (wardrobeModalOpen) openWardrobeModal(pet.id);
+      setTimeout(() => { petTempAnim = ''; }, 700);
     }
 
     function openPetProfileModal(petId) {
@@ -4466,6 +5334,9 @@
       const rm = RARITY_META[pet.rarity] || RARITY_META.R;
       const favSnack = getSnackInfo(pet.favSnack);
       const dynamicLine = getDynamicPetQuote(pet, ps);
+      const curEquippedId = getPetEquippedOutfit(petId);
+      const curOutfit = getOutfitInfo(curEquippedId);
+      const ownOutfitCnt = getOwnedOutfitCountForPet(petId);
 
       showModal({
         title: `${pet.trait.icon} ${esc(pet.name)}的性格檔案`,
@@ -4473,7 +5344,7 @@
         html: `
           <div class="space-y-3.5">
             <div class="flex items-center gap-3 p-3 rounded-2xl border" style="background:${pet.trait.bg}; border-color:${pet.trait.color}55;">
-              <div class="w-24 h-24 shrink-0 pet-idle">${renderPetSVG(pet.id, { acc: isActive ? state.pets.equippedAcc : null, state: 'happy' })}</div>
+              <div class="w-24 h-24 shrink-0 pet-idle">${renderPetSVG(pet.id, { acc: isActive ? state.pets.equippedAcc : null, outfit: curEquippedId, state: 'happy' })}</div>
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-base font-bold text-cocoa">${esc(pet.name)}</span>
@@ -4484,6 +5355,12 @@
                 <div class="text-xs font-bold" style="color:${pet.trait.color};">${esc(pet.trait.label)} ・ ${esc(pet.title)}${stars > 0 ? ` ・ ⭐${stars}` : ''}</div>
                 <p class="text-[11px] text-cocoa leading-relaxed">${esc(pet.personality)}</p>
               </div>
+            </div>
+
+            <!-- 全角色皆顯示穿搭快捷列 -->
+            <div class="flex items-center justify-between gap-2 bg-cream border border-borderwarm rounded-2xl px-3 py-2">
+              <span class="text-xs font-bold text-cocoa truncate">👕 ${curOutfit ? `${curOutfit.icon} ${esc(curOutfit.name)}` : (pet.id === 'ceo_dino' ? '光溜溜（未穿衫）' : `未穿衫（衣櫃 ${ownOutfitCnt}/4）`)}</span>
+              <button type="button" onclick="openWardrobeModal('${pet.id}')" class="cute-btn btn-honey px-3 py-1 rounded-xl text-[11px] font-bold shrink-0">去衣櫃換衫</button>
             </div>
 
             <div class="grid grid-cols-2 gap-2 text-[11px]">
@@ -4568,6 +5445,7 @@
     function setActivePet(petId) {
       if (!state.pets.unlocked.includes(petId)) return;
       state.pets.activeId = petId;
+      selectedWardrobePetId = petId;
       const pet = getActivePetInfo();
       petQuoteText = '';
       playSound('check');
@@ -4756,7 +5634,6 @@
       renderAll();
     }
 
-    // 根據心情、標籤、日記關鍵字與小夥伴性格（或神秘蛋階段）生成暖心回信
     function generateMoodReply(moodId, noteText, tags, pet) {
       const txt = `${noteText || ''} ${(tags || []).join(' ')}`.toLowerCase();
       let key = null;
@@ -4805,7 +5682,7 @@
     function buildMoodReplyInlineHTML(reply) {
       if (!reply) return '';
       const avatar = reply.petId
-        ? renderPetSVG(reply.petId, { state: 'happy' })
+        ? renderPetSVG(reply.petId, { outfit: getPetEquippedOutfit(reply.petId), state: 'happy' })
         : renderEggSVG({ ready: state.coins >= getNextPullCost() });
       return `
         <div class="reply-card p-3 flex items-start gap-2.5 tab-fade-in">
@@ -4819,7 +5696,7 @@
 
     function showMoodReplyModal(reply, pet, earnedCoins, bonusExp = 0) {
       const avatar = pet
-        ? renderPetSVG(pet.id, { acc: state.pets.equippedAcc, state: 'happy' })
+        ? renderPetSVG(pet.id, { acc: state.pets.equippedAcc, outfit: getPetEquippedOutfit(pet.id), state: 'happy' })
         : renderEggSVG({ ready: state.coins >= getNextPullCost(), mystery: true });
       const titleName = pet ? pet.name : '神秘萌寵蛋';
 
@@ -5100,7 +5977,7 @@
       });
     }
 
-    // 每日時間表操作（含拖拉排序、延至下一日、重要標記）
+    // 每日時間表操作
     function bindScheduleDragHandlers() {
       const container = document.getElementById('schedule-sortable-list');
       if (!container) return;
@@ -5115,10 +5992,8 @@
           startEv.preventDefault();
           const rect = itemEl.getBoundingClientRect();
           const offsetY = startEv.clientY - rect.top;
-          const draggedId = itemEl.dataset.schedId;
           const dateStr = container.dataset.date;
 
-          // 建立佔位框與浮動分身
           const placeholder = document.createElement('div');
           placeholder.className = 'sched-placeholder';
           placeholder.style.height = `${rect.height}px`;
@@ -5138,7 +6013,6 @@
             moveEv.preventDefault();
             ghost.style.top = `${moveEv.clientY - offsetY}px`;
 
-            // 接近螢幕上下緣時平滑捲動
             if (moveEv.clientY < 80) window.scrollBy(0, -8);
             else if (moveEv.clientY > window.innerHeight - 90) window.scrollBy(0, 8);
 
@@ -5152,9 +6026,7 @@
                 break;
               }
             }
-            if (!inserted) {
-              container.appendChild(placeholder);
-            }
+            if (!inserted) container.appendChild(placeholder);
           };
 
           const finishDrag = () => {
@@ -5167,7 +6039,6 @@
             placeholder.remove();
             itemEl.style.display = '';
 
-            // 儲存最新拖拉順序
             const newOrderIds = [...container.querySelectorAll('.sched-item')].map(el => el.dataset.schedId);
             newOrderIds.forEach((id, idx) => {
               const target = state.schedules.find(s => s.id === id && s.date === dateStr);
@@ -5216,9 +6087,8 @@
       const nextDate = addDays(oldDate, 1);
 
       item.date = nextDate;
-      item.done = false; // 延後後重置完成勾選（保留 rewarded 防重複領幣）
+      item.done = false;
 
-      // 如果隔天不是自訂順序，就按開始時間安放；否則排到隔天最後面
       const nextDayItems = state.schedules.filter(s => s.date === nextDate && s.id !== item.id);
       if (!isDayCustomOrdered(nextDate)) {
         const allNext = [...nextDayItems, item].sort((a, b) => (a.start || '').localeCompare(b.start || ''));
@@ -5704,6 +6574,7 @@
         try {
           const parsed = JSON.parse(String(reader.result));
           if (!parsed || !parsed.pets || !parsed.habits) throw new Error('格式不符');
+          normalizePetsWardrobe(parsed.pets);
           state = parsed;
           saveState();
           closeModal();
@@ -5738,6 +6609,7 @@
           showMoodTags = false;
           petQuoteText = '';
           gachaSession = null;
+          selectedWardrobePetId = null;
           saveState();
           showToast('已清空所有內容，可以由零開始囉！', '🌱');
           renderAll();
@@ -5787,6 +6659,7 @@
       activeModalConfirm = null;
       activeModalBackdropClose = true;
       gcalModalOpen = false;
+      wardrobeModalOpen = false;
     }
 
     function handleOverlayClick(ev) {
